@@ -36,48 +36,48 @@ fbq('track', 'PageView');
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { font-family:'Jost', Arial, sans-serif; font-weight:300; background:#0b1d30; color:#faf7f1; min-height:100vh; overflow-x:hidden; }
-  .luxhero { position:relative; min-height:92vh; display:flex; align-items:center; justify-content:center; text-align:center; background:url('hero-julian.jpg') center/cover no-repeat #0b1d30; }
-  .luxhero::before { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,29,48,.66) 0%, rgba(11,29,48,.34) 42%, rgba(11,29,48,.90) 100%); }
+  body { font-family:'Jost', Arial, sans-serif; font-weight:300; background:#17171c; color:#faf7f1; min-height:100vh; overflow-x:hidden; }
+  .luxhero { position:relative; min-height:92vh; display:flex; align-items:center; justify-content:center; text-align:center; background:url('hero-julian.jpg') center/cover no-repeat #17171c; }
+  .luxhero::before { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(23,23,28,0.66) 0%, rgba(23,23,28,0.34) 42%, rgba(23,23,28,0.9) 100%); }
   .luxhero .in { position:relative; padding:88px 22px 66px; max-width:780px; }
   .eyebrow { font-size:12.5px; letter-spacing:4.5px; text-transform:uppercase; color:#e6c87a; font-weight:500; }
   .luxhero h1 { font-family:'Cormorant Garamond', Georgia, serif; font-weight:500; font-size:clamp(42px, 9vw, 72px); letter-spacing:.14em; text-transform:uppercase; line-height:1.1; margin:20px 0 4px; color:#ffffff; }
   .hrule { width:72px; height:1px; background:#c79a3b; margin:22px auto; }
   .htag { font-family:'Cormorant Garamond', Georgia, serif; font-style:italic; font-weight:500; font-size:clamp(19px, 3.8vw, 25px); color:#eef2f6; line-height:1.45; }
-  .hcta { display:inline-block; margin-top:32px; background:#c79a3b; color:#0b1d30; text-decoration:none; padding:16px 36px; font-size:13.5px; letter-spacing:2.5px; text-transform:uppercase; font-weight:600; border:1px solid #c79a3b; }
+  .hcta { display:inline-block; margin-top:32px; background:#c79a3b; color:#e4e4e7; text-decoration:none; padding:16px 36px; font-size:13.5px; letter-spacing:2.5px; text-transform:uppercase; font-weight:600; border:1px solid #c79a3b; }
   .hbrand { margin-top:18px; font-size:11.5px; letter-spacing:3px; text-transform:uppercase; color:#c8d2dd; }
   .wrap { max-width:520px; margin:0 auto; padding:0 20px 30px; text-align:center; }
-  .ivory { width:100vw; margin-left:calc(50% - 50vw); background:#faf7f1; color:#12263a; padding:46px 22px 42px; }
+  .ivory { width:100vw; margin-left:calc(50% - 50vw); background:#17171c; color:#e4e4e7; padding:46px 22px 42px; }
   .ivory .in2 { max-width:520px; margin:0 auto; }
-  .photo2 { width:132px; height:132px; border-radius:50%; object-fit:cover; border:2px solid #c79a3b; padding:3px; background:#faf7f1; margin-bottom:16px; }
+  .photo2 { width:132px; height:132px; border-radius:50%; object-fit:cover; border:2px solid #c79a3b; padding:3px; background:#17171c; margin-bottom:16px; }
   .eyebrow.d { color:#a07f2c; }
-  .about { font-size:15.5px; line-height:1.75; color:#33475e; margin:16px 2px 26px; font-weight:300; }
-  a.btn { display:block; text-decoration:none; background:#10283f; border:1px solid rgba(199,154,59,.75); color:#faf7f1; border-radius:4px; padding:18px; margin-bottom:13px; text-align:left; }
+  .about { font-size:15.5px; line-height:1.75; color:#e4e4e7; margin:16px 2px 26px; font-weight:300; }
+  a.btn { display:block; text-decoration:none; background:linear-gradient(180deg,#ddb355,#c79a3b); border:1px solid rgba(199,154,59,.75); color:#161207; border-radius:4px; padding:18px; margin-bottom:13px; text-align:left; }
   a.btn .t { font-family:'Cormorant Garamond', Georgia, serif; font-size:21px; font-weight:600; letter-spacing:.02em; display:block; }
   a.btn .s { font-size:13.5px; font-weight:300; color:#b9c4d1; display:block; margin-top:4px; line-height:1.5; }
-  a.btn.gold { background:#c79a3b; color:#0b1d30; text-align:center; border-color:#c79a3b; }
-  a.btn.gold .s { color:#33475e; }
+  a.btn.gold { background:#c79a3b; color:#e4e4e7; text-align:center; border-color:#c79a3b; }
+  a.btn.gold .s { color:#e4e4e7; }
   .row { display:flex; gap:13px; }
   .row a.btn { flex:1; text-align:center; }
   .social { margin:22px 0 6px; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; }
   .social a { color:#c79a3b; text-decoration:none; margin:0 10px; }
   .foot { font-size:11.5px; font-weight:300; color:#7f8ea0; line-height:1.65; margin-top:22px; }
   .secttl { font-family:'Cormorant Garamond', Georgia, serif; font-size:28px; font-weight:600; color:#faf7f1; letter-spacing:.05em; margin:36px 0 14px; text-align:left; }
-  a.card { display:block; text-decoration:none; background:#10283f; border:1px solid rgba(199,154,59,.75); border-radius:6px; overflow:hidden; margin-bottom:16px; text-align:left; }
+  a.card { display:block; text-decoration:none; background:#17171c; border:1px solid rgba(199,154,59,.75); border-radius:6px; overflow:hidden; margin-bottom:16px; text-align:left; }
   a.card img { width:100%; height:240px; object-fit:cover; display:block; }
   a.card .cb { padding:17px 19px 19px; display:block; }
   a.card .ct { font-family:'Cormorant Garamond', Georgia, serif; font-size:23px; font-weight:600; color:#faf7f1; display:block; }
   a.card .cs { font-size:13.5px; font-weight:300; color:#b9c4d1; display:block; margin-top:4px; line-height:1.5; }
   a.card .cp { font-family:'Cormorant Garamond', Georgia, serif; color:#c79a3b; font-size:22px; font-weight:600; display:block; margin-top:7px; }
 .soldgrid { display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:left; }
-  .soldcard { background:#10283f; border:1px solid rgba(199,154,59,.55); border-radius:6px; overflow:hidden; }
+  .soldcard { background:#17171c; border:1px solid rgba(199,154,59,.55); border-radius:6px; overflow:hidden; }
   .soldcard img { width:100%; height:118px; object-fit:cover; display:block; }
   .soldcard .sb { padding:11px 13px 13px; }
   .soldtag { font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:#e6c87a; font-weight:600; }
   .soldcard .st { font-family:'Cormorant Garamond', Georgia, serif; font-size:17.5px; font-weight:600; color:#faf7f1; display:block; margin-top:3px; line-height:1.25; }
   .soldcard .sp { font-family:'Cormorant Garamond', Georgia, serif; font-size:18px; font-weight:600; color:#c79a3b; display:block; margin-top:2px; }
   .soldcard .sd { font-size:11.5px; font-weight:300; color:#b9c4d1; display:block; margin-top:2px; }
-  .quotes .q { font-family:'Cormorant Garamond', Georgia, serif; font-style:italic; font-weight:500; font-size:21.5px; line-height:1.5; color:#12263a; margin:0 auto 10px; max-width:480px; }
+  .quotes .q { font-family:'Cormorant Garamond', Georgia, serif; font-style:italic; font-weight:500; font-size:21.5px; line-height:1.5; color:#e4e4e7; margin:0 auto 10px; max-width:480px; }
   .quotes .qa { font-size:11.5px; letter-spacing:2.5px; text-transform:uppercase; color:#a07f2c; font-weight:600; margin-bottom:30px; }
   .quotes .qa:last-child { margin-bottom:4px; }
   .quotes .qrule { width:52px; height:1px; background:#c79a3b; margin:0 auto 30px; }
@@ -89,6 +89,16 @@ fbq('track', 'PageView');
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"Daniel Smith - First Team Real Estate","alternateName":"Sold by Mr Smith","url":"https://soldbymrsmith.com","telephone":"+1-310-570-3057","email":"Soldbymrsmith@firstteam.com","address":{"@type":"PostalAddress","streetAddress":"24025 Park Sorrento, Suite 217","addressLocality":"Calabasas","addressRegion":"CA","postalCode":"91302","addressCountry":"US"},"areaServed":["Calabasas","Woodland Hills","Tarzana","Encino","Sherman Oaks","Los Angeles","Carson","Torrance","Gardena","Long Beach","Inglewood","Menifee"],"openingHours":"Mo-Su 08:00-20:00","sameAs":["https://www.instagram.com/soldbymrsmith","https://www.facebook.com/SoldbyMrSmith/","https://www.zillow.com/profile/soldbymrsmith","https://www.homes.com/real-estate-agents/daniel-smith/gh6mjbx/","https://www.realty.com/a/daniel-smith"]}
 </script>
+
+<style id="awaf-restyle-2026-12-02">
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap');
+html{background:#0f0f12;}
+body{background:#0f0f12 !important;color:#faf7f1;}
+h1,h2,h3{font-family:'Space Grotesk','Jost',sans-serif !important;}
+input,textarea,select{background-color:#17171c !important;color:#faf7f1 !important;border:1px solid #3a3a44 !important;border-radius:10px;}
+input::placeholder,textarea::placeholder{color:#9b9ba4 !important;}
+.card,.panel,.box,.tile{border-radius:14px;}
+</style>
 </head>
 <body>
 <header class="luxhero">
@@ -158,28 +168,28 @@ fbq('track', 'PageView');
       <div class="sb"><span class="soldtag">Sold</span><span class="st">435 E Tamarack, Inglewood</span><span class="sp">$418,000</span><span class="sd">Sold Mar 2026</span></div>
     </div>
   </div>
-<form name="bio-leads" method="POST" action="https://api.web3forms.com/submit" style="background:#10283f;border:1.5px solid #c79a3b;border-radius:14px;padding:18px;margin-bottom:15px;text-align:left;"><input type="hidden" name="access_key" value="c9913135-526a-4833-acf4-6c8d058d4566"><input type="hidden" name="subject" value="New lead from soldbymrsmith.com link page"><input type="hidden" name="from_name" value="SoldByMrSmith.com"><input type="hidden" name="redirect" value="https://soldbymrsmith.com/bio-thanks.html"><input type="checkbox" name="botcheck" style="display:none">
+<form name="bio-leads" method="POST" action="https://api.web3forms.com/submit" style="background:#17171c;border:1.5px solid #c79a3b;border-radius:14px;padding:18px;margin-bottom:15px;text-align:left;"><input type="hidden" name="access_key" value="c9913135-526a-4833-acf4-6c8d058d4566"><input type="hidden" name="subject" value="New lead from soldbymrsmith.com link page"><input type="hidden" name="from_name" value="SoldByMrSmith.com"><input type="hidden" name="redirect" value="https://soldbymrsmith.com/bio-thanks.html"><input type="checkbox" name="botcheck" style="display:none">
     <input type="hidden" name="form-name" value="bio-leads">
     <p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
     <span style="font-size:19px;display:block;">Start Here — 60 Seconds</span>
     <span style="font-family:Arial,sans-serif;font-size:13px;color:#b9c4d1;display:block;margin:4px 0 6px;line-height:1.45;">Tell me what you're looking for and I'll come back with a plan — no chasing, no pressure.</span>
     <span style="display:block;font-family:Arial,sans-serif;font-size:12.5px;color:#b9c4d1;letter-spacing:.6px;margin:10px 0 5px;text-transform:uppercase;">Your name (required)</span>
-    <input type="text" name="name" required style="width:100%;padding:11px;border-radius:8px;border:1px solid #3d5a76;background:#0b1d30;color:#faf7f1;font-size:15px;margin-bottom:9px;">
+    <input type="text" name="name" required style="width:100%;padding:11px;border-radius:8px;border:1px solid #2c2c35;background:#17171c;color:#faf7f1;font-size:15px;margin-bottom:9px;">
     <span style="display:block;font-family:Arial,sans-serif;font-size:12.5px;color:#b9c4d1;letter-spacing:.6px;margin:10px 0 5px;text-transform:uppercase;">Phone (required)</span>
-    <input type="tel" name="phone" required style="width:100%;padding:11px;border-radius:8px;border:1px solid #3d5a76;background:#0b1d30;color:#faf7f1;font-size:15px;margin-bottom:9px;">
+    <input type="tel" name="phone" required style="width:100%;padding:11px;border-radius:8px;border:1px solid #2c2c35;background:#17171c;color:#faf7f1;font-size:15px;margin-bottom:9px;">
     <span style="display:block;font-family:Arial,sans-serif;font-size:12.5px;color:#b9c4d1;letter-spacing:.6px;margin:10px 0 5px;text-transform:uppercase;">Email (required)</span>
-    <input type="email" name="email" required style="width:100%;padding:11px;border-radius:8px;border:1px solid #3d5a76;background:#0b1d30;color:#faf7f1;font-size:15px;margin-bottom:9px;">
+    <input type="email" name="email" required style="width:100%;padding:11px;border-radius:8px;border:1px solid #2c2c35;background:#17171c;color:#faf7f1;font-size:15px;margin-bottom:9px;">
     <span style="display:block;font-family:Arial,sans-serif;font-size:12.5px;color:#b9c4d1;letter-spacing:.6px;margin:10px 0 5px;text-transform:uppercase;">I want to…</span>
-    <label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="interest" value="Buy" required> Buy</label><label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="interest" value="Sell" required> Sell</label><label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="interest" value="Buy & sell" required> Buy & sell</label>
+    <label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="interest" value="Buy" required> Buy</label><label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="interest" value="Sell" required> Sell</label><label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="interest" value="Buy & sell" required> Buy & sell</label>
     <span style="display:block;font-family:Arial,sans-serif;font-size:12.5px;color:#b9c4d1;letter-spacing:.6px;margin:10px 0 5px;text-transform:uppercase;">Bedrooms</span>
-    <label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="bedrooms" value="1" required> 1</label><label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="bedrooms" value="2" required> 2</label><label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="bedrooms" value="3" required> 3</label><label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="bedrooms" value="4" required> 4</label><label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="bedrooms" value="5+" required> 5+</label>
+    <label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="bedrooms" value="1" required> 1</label><label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="bedrooms" value="2" required> 2</label><label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="bedrooms" value="3" required> 3</label><label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="bedrooms" value="4" required> 4</label><label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="bedrooms" value="5+" required> 5+</label>
     <span style="display:block;font-family:Arial,sans-serif;font-size:12.5px;color:#b9c4d1;letter-spacing:.6px;margin:10px 0 5px;text-transform:uppercase;">Budget / price range</span>
-    <label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="budget" value="Under $500K" required> Under $500K</label><label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="budget" value="$500–750K" required> $500–750K</label><label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="budget" value="$750K–$1M" required> $750K–$1M</label><label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="budget" value="$1M+" required> $1M+</label>
+    <label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="budget" value="Under $500K" required> Under $500K</label><label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="budget" value="$500–750K" required> $500–750K</label><label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="budget" value="$750K–$1M" required> $750K–$1M</label><label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="budget" value="$1M+" required> $1M+</label>
     <span style="display:block;font-family:Arial,sans-serif;font-size:12.5px;color:#b9c4d1;letter-spacing:.6px;margin:10px 0 5px;text-transform:uppercase;">When do you want to move?</span>
-    <label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="timeline" value="ASAP" required> ASAP</label><label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="timeline" value="1–3 months" required> 1–3 months</label><label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="timeline" value="3–6 months" required> 3–6 months</label><label style="display:inline-block;background:#0b1d30;border:1px solid #3d5a76;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="timeline" value="Just looking" required> Just looking</label>
+    <label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="timeline" value="ASAP" required> ASAP</label><label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="timeline" value="1–3 months" required> 1–3 months</label><label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="timeline" value="3–6 months" required> 3–6 months</label><label style="display:inline-block;background:#17171c;border:1px solid #2c2c35;border-radius:20px;padding:6px 13px;margin:2px 2px;font-family:Arial,sans-serif;font-size:13.5px;color:#faf7f1;"><input type="radio" name="timeline" value="Just looking" required> Just looking</label>
     <span style="display:block;font-family:Arial,sans-serif;font-size:12.5px;color:#b9c4d1;letter-spacing:.6px;margin:10px 0 5px;text-transform:uppercase;">Anything else? (optional)</span>
-    <textarea name="details" rows="3" placeholder="Neighborhoods you like, must-haves, or about the home you'd sell…" style="width:100%;padding:11px;border-radius:8px;border:1px solid #3d5a76;background:#0b1d30;color:#faf7f1;font-size:15px;margin-bottom:9px;"></textarea>
-    <button type="submit" style="width:100%;background:#c79a3b;color:#0b1d30;border:none;border-radius:10px;padding:14px;font-size:17px;font-family:Georgia,serif;cursor:pointer;">Send — Daniel will reach out</button>
+    <textarea name="details" rows="3" placeholder="Neighborhoods you like, must-haves, or about the home you'd sell…" style="width:100%;padding:11px;border-radius:8px;border:1px solid #2c2c35;background:#17171c;color:#faf7f1;font-size:15px;margin-bottom:9px;"></textarea>
+    <button type="submit" style="width:100%;background:#c79a3b;color:#e4e4e7;border:none;border-radius:10px;padding:14px;font-size:17px;font-family:Georgia,serif;cursor:pointer;">Send — Daniel will reach out</button>
   </form>
 
 
@@ -246,31 +256,31 @@ document.querySelectorAll('a[href*="calendar.app.google"]').forEach(function(a){
 </script>
 <!-- sbs-nav:start -->
 <style>
-#sbsNavBtn{position:fixed;top:14px;right:14px;z-index:99998;background:#0e2a47;color:#fff;border:1px solid #c9a86a;border-radius:999px;padding:10px 18px;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(10,25,45,.35);letter-spacing:.02em}
-#sbsNavBtn:hover{background:#14365e}
-#sbsNavPanel{position:fixed;top:62px;right:14px;z-index:99999;width:min(340px,calc(100vw - 28px));max-height:calc(100vh - 84px);overflow-y:auto;background:#ffffff;border-radius:16px;box-shadow:0 18px 50px rgba(10,25,45,.35);padding:12px;display:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#sbsNavBtn{position:fixed;top:14px;right:14px;z-index:99998;background:linear-gradient(180deg,#ddb355,#c79a3b);color:#161207;border:1px solid #c9a86a;border-radius:999px;padding:10px 18px;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(10,25,45,.35);letter-spacing:.02em}
+#sbsNavBtn:hover{background:linear-gradient(180deg,#ddb355,#c79a3b);color:#161207}
+#sbsNavPanel{position:fixed;top:62px;right:14px;z-index:99999;width:min(340px,calc(100vw - 28px));max-height:calc(100vh - 84px);overflow-y:auto;background:#17171c;border-radius:16px;box-shadow:0 18px 50px rgba(10,25,45,.35);padding:12px;display:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #sbsNavPanel.open{display:block}
 #sbsNavPanel .sbsNavHead{font:700 12px/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a6d3b;padding:6px 10px 8px}
-#sbsNavPanel a.sbsNavLink{display:block;padding:10px;border-radius:10px;color:#12263a;text-decoration:none}
-#sbsNavPanel a.sbsNavLink:hover{background:#f2f5f9}
+#sbsNavPanel a.sbsNavLink{display:block;padding:10px;border-radius:10px;color:#e4e4e7;text-decoration:none}
+#sbsNavPanel a.sbsNavLink:hover{background:#17171c}
 #sbsNavPanel a.sbsNavLink b{display:block;font:600 15px/1.3 system-ui,sans-serif}
 #sbsNavPanel a.sbsNavLink span{display:block;font:400 13px/1.35 system-ui,sans-serif;color:#5b6b7c;margin-top:1px}
-#sbsNavPanel .sbsNavFoot{border-top:1px solid #e6ebf0;margin-top:8px;padding:10px 10px 4px;font:500 13.5px/1.5 system-ui,sans-serif;color:#12263a}
-#sbsNavPanel .sbsNavFoot a{color:#0e2a47;font-weight:700;text-decoration:none}
+#sbsNavPanel .sbsNavFoot{border-top:1px solid #2c2c35;margin-top:8px;padding:10px 10px 4px;font:500 13.5px/1.5 system-ui,sans-serif;color:#e4e4e7}
+#sbsNavPanel .sbsNavFoot a{color:#e4e4e7;font-weight:700;text-decoration:none}
 form.sbsSearchForm{display:flex;gap:6px;padding:0 10px}
-form.sbsSearchForm .sbsSearchInput{flex:1;min-width:0;padding:10px 12px;border:1px solid #d4dce4;border-radius:10px;font:400 14.5px system-ui,sans-serif;color:#12263a;background:#fff}
-form.sbsSearchForm button{background:#c9a86a;color:#12263a;border:none;border-radius:10px;padding:10px 14px;font:700 14px system-ui,sans-serif;cursor:pointer}
+form.sbsSearchForm .sbsSearchInput{flex:1;min-width:0;padding:10px 12px;border:1px solid #2c2c35;border-radius:10px;font:400 14.5px system-ui,sans-serif;color:#e4e4e7;background:#17171c}
+form.sbsSearchForm button{background:#c9a86a;color:#e4e4e7;border:none;border-radius:10px;padding:10px 14px;font:700 14px system-ui,sans-serif;cursor:pointer}
 .sbsChips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 2px}
-a.sbsChip{font:500 12.5px system-ui,sans-serif;padding:6px 10px;border:1px solid #d4dce4;border-radius:999px;color:#0e2a47;text-decoration:none;background:#f7fafc}
-a.sbsChip:hover{background:#eaf1f7}
+a.sbsChip{font:500 12.5px system-ui,sans-serif;padding:6px 10px;border:1px solid #2c2c35;border-radius:999px;color:#e4e4e7;text-decoration:none;background:#17171c}
+a.sbsChip:hover{background:#17171c}
 .sbsHint{font:400 11.5px/1.4 system-ui,sans-serif;color:#7a8794;padding:2px 10px 8px}
 .sbsHomeSearch{margin:18px 0 4px}
 .sbsHomeSearch form.sbsSearchForm{padding:0}
 .sbsHomeSearch .sbsChips{padding:10px 0 0}
-.sbsHomeSearch a.sbsChip{background:rgba(255,255,255,.07);color:#faf7f1;border-color:rgba(255,255,255,.28)}
+.sbsHomeSearch a.sbsChip{background:rgba(255,255,255,.07);color:#faf7f1;border-color:rgba(44,44,53,0.28)}
 .sbsHomeSearch a.sbsChip:hover{background:rgba(255,255,255,.16)}
 .sbsHomeSearch .sbsHint{color:#b9c6d2;padding:6px 0 0}
-.sbsHomeSearch form.sbsSearchForm .sbsSearchInput{background:#0b1d30;border-color:#3d5a76;color:#faf7f1}
+.sbsHomeSearch form.sbsSearchForm .sbsSearchInput{background:#17171c;border-color:#2c2c35;color:#faf7f1}
 </style>
 <button id="sbsNavBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sbsNavPanel">&#9776;&nbsp; Menu</button>
 <nav id="sbsNavPanel" aria-label="Explore SoldByMrSmith.com">
