@@ -129,6 +129,50 @@ fbq('track', 'PageView');
   .foot { font-size:11.5px; font-weight:300; color:#7f8ea0; line-height:1.65; margin-top:20px; text-align:center; }
   .social { margin:22px 0 6px; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; text-align:center; }
   .social a { color:#c79a3b; text-decoration:none; margin:0 10px; }
+  /* --- 2 A.M. Lead demo --- */
+  .demo2am { max-width:860px; margin:46px auto 0; padding:0 20px; }
+  .demogrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
+  @media (max-width:680px) { .demogrid { grid-template-columns:1fr; } }
+  .dpanel { background:#10283f; border:1px solid rgba(199,154,59,.55); border-radius:10px; padding:16px 16px 14px; text-align:left; min-height:340px; display:flex; flex-direction:column; }
+  .dpanel.bad { border-color:rgba(192,86,79,.55); }
+  .dpanel .dhead { font-size:11.5px; letter-spacing:2.5px; text-transform:uppercase; font-weight:600; color:#7ee2a8; margin-bottom:4px; }
+  .dpanel.bad .dhead { color:#e08a84; }
+  .dpanel .dwho { font-size:13px; color:#8fa1b5; margin-bottom:12px; }
+  .dchat { display:flex; flex-direction:column; gap:8px; flex:1; }
+  .dmsg { max-width:88%; padding:9px 12px; border-radius:12px; font-size:13.5px; line-height:1.5; opacity:0; transform:translateY(6px); transition:opacity .45s ease, transform .45s ease; }
+  .dmsg.on { opacity:1; transform:none; }
+  .dmsg.lead { background:#1d3a58; color:#eaf1f8; align-self:flex-start; border-bottom-left-radius:4px; }
+  .dmsg.sys { background:rgba(199,154,59,.16); border:1px solid rgba(199,154,59,.5); color:#faf3df; align-self:flex-end; border-bottom-right-radius:4px; }
+  .dmsg .dt { display:block; font-size:10.5px; color:#8fa1b5; margin-top:4px; letter-spacing:.4px; }
+  .dchip { align-self:center; font-size:11.5px; letter-spacing:1px; color:#7ee2a8; border:1px solid rgba(126,226,168,.5); padding:4px 12px; border-radius:999px; opacity:0; transition:opacity .45s ease; }
+  .dchip.on { opacity:1; }
+  .dchip.lost { color:#e08a84; border-color:rgba(224,138,132,.5); }
+  .dwait { align-self:center; font-size:12.5px; color:#e08a84; letter-spacing:1px; min-height:18px; }
+  .dbtn { display:block; margin:16px auto 0; background:transparent; color:#e6c87a; border:1px solid rgba(199,154,59,.75); border-radius:999px; padding:9px 22px; font-family:'Jost',sans-serif; font-size:13px; letter-spacing:2px; text-transform:uppercase; cursor:pointer; }
+  .dnote { text-align:center; font-size:12px; color:#7f8ea0; margin-top:10px; letter-spacing:.4px; }
+  /* --- Listing launch visuals --- */
+  .launchgrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px; }
+  @media (max-width:680px) { .launchgrid { grid-template-columns:1fr; } }
+  .ltile { background:#10283f; border:1px solid rgba(199,154,59,.55); border-radius:10px; overflow:hidden; text-align:left; }
+  .ltile .lcap { padding:12px 14px 14px; font-size:13.5px; line-height:1.55; color:#b9c4d1; }
+  .ltile .lcap b { color:#ffffff; font-weight:500; display:block; font-size:14.5px; margin-bottom:2px; }
+  .ltile img { width:100%; display:block; }
+  .lm-browser { background:#0d2238; padding:8px 10px; display:flex; align-items:center; gap:6px; }
+  .lm-browser i { width:9px; height:9px; border-radius:50%; background:#33506e; display:block; }
+  .lm-browser span { flex:1; background:#081a2c; color:#8fa1b5; font-size:11px; padding:4px 10px; border-radius:6px; margin-left:4px; letter-spacing:.3px; }
+  .lm-pagebody { padding:12px 14px 14px; }
+  .lm-pagebody .addr { font-family:'Cormorant Garamond',Georgia,serif; font-size:20px; font-weight:600; color:#fff; line-height:1.2; }
+  .lm-pagebody .pr { color:#e6c87a; font-size:14px; margin:2px 0 10px; }
+  .lm-tourbtn { display:block; text-align:center; background:#c79a3b; color:#0b1d30; font-weight:600; font-size:13.5px; padding:9px; border-radius:4px; text-decoration:none; }
+  .lm-reel { position:relative; }
+  .lm-reel img { aspect-ratio:4/3; object-fit:cover; }
+  .lm-reel .play { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:52px; height:52px; border-radius:50%; background:rgba(11,29,48,.72); border:1.5px solid #e6c87a; color:#e6c87a; font-size:19px; display:flex; align-items:center; justify-content:center; padding-left:3px; }
+  .lm-reel .hook { position:absolute; left:0; right:0; bottom:0; padding:22px 12px 10px; background:linear-gradient(transparent, rgba(6,17,29,.88)); color:#fff; font-size:13.5px; font-weight:500; line-height:1.4; }
+  .lm-ighead { display:flex; align-items:center; gap:8px; padding:10px 12px; font-size:13px; color:#faf7f1; font-weight:500; }
+  .lm-ighead .av { width:24px; height:24px; border-radius:50%; background:linear-gradient(45deg,#c79a3b,#e6c87a); display:block; }
+  .lm-igcap { padding:10px 12px 12px; font-size:13px; line-height:1.55; color:#dbe3ec; }
+  .lm-flyerband { background:#c79a3b; color:#0b1d30; text-align:center; font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; font-size:21px; letter-spacing:3px; padding:9px 6px 7px; }
+  .lm-flyerbody { padding:11px 14px 13px; text-align:center; font-size:13.5px; color:#dbe3ec; line-height:1.55; }
 </style>
 </head>
 <body>
@@ -156,6 +200,26 @@ fbq('track', 'PageView');
     <span class="s">Core $64 &middot; Complete $119 &middot; Ultimate $489</span>
   </a>
 </header>
+
+<!-- ============ 2B. THE 2 A.M. LEAD — LIVE DEMO ============ -->
+<section class="demo2am" id="demo2am">
+  <div class="secttl">The 2 A.M. Lead</div>
+  <p class="secsub">A buyer finds a listing at 2:07 in the morning and sends a message. Watch the same night go two ways.</p>
+  <div class="demogrid">
+    <div class="dpanel">
+      <div class="dhead">With the System</div>
+      <div class="dwho">Buyer lead &middot; answered by the assistant</div>
+      <div class="dchat" id="chatWith"></div>
+    </div>
+    <div class="dpanel bad">
+      <div class="dhead">Without the System</div>
+      <div class="dwho">Same lead &middot; waiting on the agent</div>
+      <div class="dchat" id="chatWithout"></div>
+    </div>
+  </div>
+  <button class="dbtn" id="demoReplay" type="button">&#8635; Replay</button>
+  <div class="dnote">Illustrated demo &mdash; the flow, timing rules, and approval lanes are the live system from Module 1.</div>
+</section>
 
 <!-- ============ 3. PROOF STRIP ============ -->
 <div class="proofstrip">
@@ -274,6 +338,42 @@ fbq('track', 'PageView');
   <h3>The Listing Content Machine</h3>
   <p>Every listing launches like a product: the coming-soon page structure, the corner-narrator house-tour format, shot lists and caption rules, countdown posts, and the complete open-house blitz &mdash; partner outreach, buyer-agent first look, neighbor sneak peek, and day-of follow-up.</p>
 </div>
+
+<div class="secttl" style="font-size:26px;">One Address In. The Whole Launch Out.</div>
+<p class="secsub">What the Listing Content Machine produces for every listing &mdash; shown on a real one, the Gage Ave triplex in Los Angeles.</p>
+<div class="launchgrid">
+  <div class="ltile">
+    <div class="lm-browser"><i></i><i></i><i></i><span>soldbymrsmith.com/gage</span></div>
+    <img src="sold-gage.jpg" alt="1226 W Gage Ave, Los Angeles — the Gage Ave triplex">
+    <div class="lm-pagebody">
+      <div class="addr">1226 W Gage Ave</div>
+      <div class="pr">$1,325,000 &middot; Triplex &middot; Los Angeles</div>
+      <a class="lm-tourbtn" href="https://soldbymrsmith.com/gage">See the Real Page</a>
+    </div>
+    <div class="lcap"><b>The property page</b>Photos, numbers, and a private early-access list &mdash; live before the listing hits the portals.</div>
+  </div>
+  <div class="ltile">
+    <div class="lm-reel">
+      <img src="sold-gage.jpg" alt="Corner-narrator house tour reel for 1226 W Gage Ave">
+      <div class="play">&#9654;</div>
+      <div class="hook">&ldquo;Here&rsquo;s what $1,325,000 gets you in Los Angeles&hellip;&rdquo;</div>
+    </div>
+    <div class="lcap"><b>The corner-narrator tour</b>The property fills the screen; you narrate from a small frame in the corner.</div>
+  </div>
+  <div class="ltile">
+    <div class="lm-ighead"><span class="av"></span>soldbymrsmith</div>
+    <img src="sold-gage.jpg" alt="Coming-soon Instagram post for 1226 W Gage Ave">
+    <div class="lm-igcap"><b>soldbymrsmith</b> &nbsp;COMING SOON &mdash; 1226 W Gage Ave. Three updated units, one parcel. Comment LIST for early access.</div>
+    <div class="lcap"><b>The social blitz</b>Coming-soon posts, countdowns, and keyword replies that build the early-access list.</div>
+  </div>
+  <div class="ltile">
+    <img src="sold-gage.jpg" alt="Open-house flyer for 1226 W Gage Ave">
+    <div class="lm-flyerband">OPEN HOUSE</div>
+    <div class="lm-flyerbody">Saturday &middot; 11 AM &ndash; 2 PM<br>1226 W Gage Ave, Los Angeles &middot; $1,325,000</div>
+    <div class="lcap"><b>The flyer &amp; the blitz</b>Partner outreach, a buyer-agent first look, a neighbor sneak peek, and day-of follow-up.</div>
+  </div>
+</div>
+
 <div class="mod">
   <div class="mnum">Module 4</div>
   <h3>The Daily Operating System</h3>
@@ -457,6 +557,87 @@ fbq('track', 'PageView');
 The AI Realtor Toolkit is a digital education product by Daniel Smith, sold through Payhip and delivered by instant download.</p>
 </div>
 
+<script>
+(function(){
+  var LEAD1 = 'Hi \u2014 saw the house on Long St. Is it still available? What would my payment look like?';
+  var withSteps = [
+    {at:0,    type:'msg', cls:'lead', text:LEAD1, time:'2:07 AM'},
+    {at:1500, type:'msg', cls:'sys',  text:'Hi! This is Amos with Daniel Smith\u2019s team at First Team Real Estate. It is available \u2014 and there are down-payment options most buyers never hear about. Are you already working with a lender?', time:'2:07 AM \u00B7 answered in under a minute'},
+    {at:3800, type:'msg', cls:'lead', text:'Not yet. First time buying.', time:'2:10 AM'},
+    {at:6100, type:'msg', cls:'sys',  text:'Perfect \u2014 that\u2019s exactly who the planning call is for. I can set you up with Daniel for a free 15 minutes tomorrow. Does 5:30 PM work?', time:'2:10 AM'},
+    {at:8400, type:'msg', cls:'lead', text:'Yes, 5:30 works.', time:'2:11 AM'},
+    {at:10600,type:'chip', text:'\u2713 Consultation booked \u2014 tomorrow \u00B7 5:30 PM'}
+  ];
+  var withoutSteps = [
+    {at:0,    type:'msg', cls:'lead', text:LEAD1, time:'2:07 AM'},
+    {at:1500, type:'wait', text:'waiting\u2026 0:07'},
+    {at:3800, type:'wait', text:'waiting\u2026 2 hours'},
+    {at:6100, type:'wait', text:'waiting\u2026 8 hours'},
+    {at:8400, type:'wait', text:'waiting\u2026 14 hours'},
+    {at:10600,type:'msg', cls:'sys', text:'Hi! Sorry for the delay \u2014 yes, it\u2019s still available.', time:'4:12 PM \u00B7 14 hours later'},
+    {at:12800,type:'msg', cls:'lead', text:'Thanks, but I\u2019m already working with another agent.', time:'4:15 PM'},
+    {at:14600,type:'chip', lost:true, text:'Lead lost to another agent'}
+  ];
+  var timers = [], started = false;
+  function build(chatId, steps){
+    var chat = document.getElementById(chatId);
+    chat.innerHTML = '';
+    var nodes = [];
+    steps.forEach(function(s){
+      var el;
+      if (s.type === 'wait') {
+        el = document.createElement('div');
+        el.className = 'dwait';
+        chat.appendChild(el);
+        nodes.push({s:s, el:el});
+        return;
+      }
+      el = document.createElement('div');
+      if (s.type === 'chip') {
+        el.className = 'dchip' + (s.lost ? ' lost' : '');
+        el.textContent = s.text;
+      } else {
+        el.className = 'dmsg ' + s.cls;
+        el.textContent = s.text;
+        if (s.time) {
+          var t = document.createElement('span');
+          t.className = 'dt';
+          t.textContent = s.time;
+          el.appendChild(t);
+        }
+      }
+      chat.appendChild(el);
+      nodes.push({s:s, el:el});
+    });
+    return nodes;
+  }
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function play(){
+    clearTimers();
+    var a = build('chatWith', withSteps);
+    var b = build('chatWithout', withoutSteps);
+    [a, b].forEach(function(nodes){
+      nodes.forEach(function(n){
+        if (n.s.at === 0 && n.s.type === 'msg') { n.el.classList.add('on'); return; }
+        timers.push(setTimeout(function(){
+          if (n.s.type === 'wait') { n.el.textContent = n.s.text; }
+          else { n.el.classList.add('on'); }
+        }, n.s.at));
+      });
+    });
+    timers.push(setTimeout(play, 19000));
+  }
+  var sec = document.getElementById('demo2am');
+  if ('IntersectionObserver' in window && sec) {
+    var io = new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting && !started) { started = true; play(); io.disconnect(); }
+    }, {threshold: 0.25});
+    io.observe(sec);
+  } else { play(); }
+  var btn = document.getElementById('demoReplay');
+  if (btn) btn.addEventListener('click', function(){ started = true; play(); });
+})();
+</script>
 <script>
 document.querySelectorAll('a[href*="payhip.com"]').forEach(function(a){
   a.addEventListener('click', function(){
