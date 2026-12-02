@@ -262,6 +262,32 @@
       }
       .tour-status { font-size: 12.5px; color: var(--ink-soft); padding-top: 5px; }
 
+      /* ---------- Add-a-home panel ---------- */
+      .add-panel {
+        background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 16px; margin-top: 18px;
+      }
+      .add-panel[hidden] { display: none; }
+      .add-panel h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 22px; margin: 0 0 4px; }
+      .add-panel p { margin: 0 0 12px; color: var(--ink-soft); font-size: 14.5px; }
+      .add-form { display: flex; flex-direction: column; gap: 8px; }
+      .add-form input {
+        background: var(--field); border: 1px solid var(--line); border-radius: 999px;
+        padding: 10px 14px; font-size: 14.5px; width: 100%;
+      }
+      .add-btn {
+        background: var(--gold); color: #14100a; border: none; border-radius: 999px;
+        padding: 11px 16px; font-weight: 600; font-size: 15px;
+      }
+      .add-status { font-size: 12.5px; color: var(--ink-soft); min-height: 16px; }
+      .sub-list { margin-top: 6px; display: flex; flex-direction: column; gap: 8px; }
+      .sub-item {
+        background: var(--field); border: 1px solid var(--line); border-radius: 12px;
+        padding: 9px 12px; font-size: 14px; word-break: break-word;
+      }
+      .sub-item a { font-weight: 600; }
+      .sub-item time { color: var(--ink-soft); font-size: 12px; margin-left: 6px; }
+
       /* ---------- Reactions ---------- */
       .actions {
         display: flex; align-items: center; gap: 6px;
@@ -409,6 +435,18 @@
         </div>
       </section>
 
+      <section class="add-panel" id="addPanel" hidden>
+        <h2>Found one yourself?</h2>
+        <p>Paste a link to any home you spotted — Zillow, Redfin, anywhere — and Daniel will take a look.</p>
+        <form class="add-form" id="addForm">
+          <input type="url" id="addUrl" placeholder="Paste the home's link…" autocomplete="off" inputmode="url" />
+          <input type="text" id="addNote" placeholder="Why you like it (optional)" autocomplete="off" />
+          <button type="submit" class="add-btn">Add this home for Daniel</button>
+          <div class="add-status" id="addStatus"></div>
+        </form>
+        <div class="sub-list" id="subList"></div>
+      </section>
+
       <div id="status" class="status-msg">Loading your homes…</div>
       <section class="feed" id="feed"></section>
 
@@ -467,6 +505,7 @@
 
       var client = null;              // { code, name }
       var listings = [];              // listing rows, sort order
+      var submissions = [];           // homes the client added { url, note, created_at }
       var state = {};                 // listingId -> { liked, comments:[{text,at}], note, noteAt, hidden }
       var cardApi = {};               // listingId -> { refresh, hide, show }
 
@@ -590,13 +629,15 @@
             client = rows[0];
             return Promise.all([
               sb("listings?select=*&client_code=eq." + encodeURIComponent(CLIENT_CODE) + "&active=eq.true&order=sort.asc,created_at.asc"),
-              sb("reactions?select=*&client_code=eq." + encodeURIComponent(CLIENT_CODE) + "&order=created_at.asc")
+              sb("reactions?select=*&client_code=eq." + encodeURIComponent(CLIENT_CODE) + "&order=created_at.asc"),
+              sb("submissions?select=*&client_code=eq." + encodeURIComponent(CLIENT_CODE) + "&order=created_at.asc")
             ]);
           })
           .then(function (results) {
             if (!results) return;
             listings = results[0] || [];
             var reactions = results[1] || [];
+            submissions = results[2] || [];
             listings.forEach(function (p) { state[p.id] = blankState(); });
             reactions.forEach(function (r) {
               if (state[r.listing_id]) applyReaction(state[r.listing_id], r);
@@ -627,8 +668,11 @@
         document.getElementById("introText").textContent =
           "Hi " + first + " — here are the homes Daniel lined up for you. Heart the ones that stand out, " +
           "leave a comment or a private note on any of them, and pass on the ones that aren't it. " +
-          "Everything saves automatically, so Daniel sees your picks live.";
+          "Everything saves automatically, so Daniel sees your picks live. " +
+          "Found one on your own? Add it below and Daniel will check it out.";
         introEl.hidden = false;
+        document.getElementById("addPanel").hidden = false;
+        paintSubs();
         statusEl.hidden = true;
         sendBar.hidden = false;
         feedEl.innerHTML = "";
@@ -912,6 +956,53 @@
         });
       }
 
+      /* ---------------- Homes the client adds ---------------- */
+      var addForm = document.getElementById("addForm");
+      var addUrl = document.getElementById("addUrl");
+      var addNote = document.getElementById("addNote");
+      var addStatus = document.getElementById("addStatus");
+      var subList = document.getElementById("subList");
+
+      function hostOf(u) {
+        try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "link"; }
+      }
+      function paintSubs() {
+        subList.innerHTML = submissions.map(function (s) {
+          return '<div class="sub-item">🏠 <a href="' + esc(s.url) + '" target="_blank" rel="noopener">View on ' + esc(hostOf(s.url)) + " ↗</a>" +
+            (s.note ? '<div>' + esc(s.note) + "</div>" : "") +
+            (s.created_at ? "<time>Added " + esc(fmtTime(s.created_at)) + "</time>" : "") + "</div>";
+        }).join("");
+      }
+
+      addForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var url = addUrl.value.trim();
+        var note = addNote.value.trim();
+        var parsed = null;
+        try { parsed = new URL(url); } catch (e) { /* fall through */ }
+        if (!parsed || (parsed.protocol !== "http:" && parsed.protocol !== "https:")) {
+          addStatus.textContent = "That doesn't look like a link — copy the full link from the listing page and try again.";
+          return;
+        }
+        var entry = { url: url, note: note || null, created_at: new Date().toISOString() };
+        submissions.push(entry);
+        paintSubs();
+        addUrl.value = ""; addNote.value = "";
+        addStatus.textContent = "Sending to Daniel…";
+        sb("submissions", {
+          method: "POST",
+          headers: { "Prefer": "return=representation" },
+          body: { client_code: CLIENT_CODE, url: url, note: note || null }
+        }).then(function () {
+          addStatus.textContent = "Sent — Daniel will take a look.";
+        }).catch(function (err) {
+          console.error(err);
+          submissions = submissions.filter(function (s) { return s !== entry; });
+          paintSubs();
+          addStatus.textContent = "Couldn't send just now — check your connection and try again.";
+        });
+      });
+
       /* ---------------- Feedback SMS (bonus) ---------------- */
       function composeFeedback() {
         var lines = ["Hi Daniel — my feedback on the homes:"];
@@ -925,6 +1016,10 @@
           st.tours.forEach(function (t) { bits.push("Tour requested: " + t.text); });
           if (bits.length) lines.push("\n" + p.address + " (" + fmtPrice(p.price) + ")\n  " + bits.join("\n  "));
         });
+        if (submissions.length) {
+          lines.push("\nHomes I added:");
+          submissions.forEach(function (s) { lines.push("  🏠 " + s.url + (s.note ? " — " + s.note : "")); });
+        }
         var passed = listings.filter(function (p) { return state[p.id] && state[p.id].hidden; });
         if (passed.length) {
           lines.push("\nPassed on:");

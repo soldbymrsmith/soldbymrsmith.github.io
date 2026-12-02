@@ -109,6 +109,11 @@
       .listing .note { background: var(--field); border-radius: 10px; padding: 8px 11px; }
       .listing .note b { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); display: block; }
       .none { color: var(--ink-soft); font-size: 14px; padding: 4px 0 10px; }
+      .sub {
+        background: var(--field); border-radius: 10px; padding: 8px 11px;
+        font-size: 14.5px; margin-top: 7px; word-break: break-word;
+      }
+      .sub time { color: var(--ink-soft); font-size: 12px; margin-left: 6px; }
 
       .activity { list-style: none; margin: 0 0 14px; padding: 0; }
       .activity li {
@@ -193,16 +198,17 @@
         Promise.all([
           sb("clients?select=*&order=created_at.asc"),
           sb("listings?select=*&order=sort.asc,created_at.asc"),
-          sb("reactions?select=*&order=created_at.asc")
+          sb("reactions?select=*&order=created_at.asc"),
+          sb("submissions?select=*&order=created_at.asc")
         ]).then(function (results) {
-          render(results[0] || [], results[1] || [], results[2] || []);
+          render(results[0] || [], results[1] || [], results[2] || [], results[3] || []);
         }).catch(function (err) {
           console.error(err);
           statusEl.innerHTML = "<h1>Couldn't load the dashboard</h1>Check the Supabase settings in config.js and refresh.";
         });
       }
 
-      function render(clients, listings, reactions) {
+      function render(clients, listings, reactions, submissions) {
         if (!clients.length) {
           statusEl.innerHTML = "<h1>No clients yet</h1>Add a client row in Supabase and their feed will show up here.";
           return;
@@ -219,6 +225,10 @@
         var reactionsByClient = {};
         reactions.forEach(function (r) {
           (reactionsByClient[r.client_code] = reactionsByClient[r.client_code] || []).push(r);
+        });
+        var subsByClient = {};
+        (submissions || []).forEach(function (s) {
+          (subsByClient[s.client_code] = subsByClient[s.client_code] || []).push(s);
         });
 
         clients.forEach(function (c) {
@@ -285,6 +295,20 @@
             }
             html += "</div></div>";
           });
+
+          var cSubs = subsByClient[c.code] || [];
+          html += "<h3>Homes they added (" + cSubs.length + ")</h3>";
+          if (!cSubs.length) {
+            html += '<div class="none">None yet — homes a client submits from their feed will land here.</div>';
+          } else {
+            cSubs.slice().reverse().forEach(function (s) {
+              var host = s.url;
+              try { host = new URL(s.url).hostname.replace(/^www\./, ""); } catch (e) { /* keep raw */ }
+              html += '<div class="sub">🏠 <a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(host) + " ↗</a>" +
+                (s.note ? " — " + esc(s.note) : "") +
+                "<time>" + esc(fmtTime(s.created_at)) + "</time></div>";
+            });
+          }
 
           html += "<h3>Latest activity</h3>";
           if (!cReactions.length) {
