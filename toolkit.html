@@ -173,6 +173,23 @@ fbq('track', 'PageView');
   .lm-igcap { padding:10px 12px 12px; font-size:13px; line-height:1.55; color:#dbe3ec; }
   .lm-flyerband { background:#c79a3b; color:#0b1d30; text-align:center; font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; font-size:21px; letter-spacing:3px; padding:9px 6px 7px; }
   .lm-flyerbody { padding:11px 14px 13px; text-align:center; font-size:13.5px; color:#dbe3ec; line-height:1.55; }
+  /* --- Response-time stat cards + quick pills --- */
+  .pillrow { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:860px; margin:40px auto 0; padding:0 20px; }
+  .pillrow a { text-decoration:none; font-size:14.5px; font-weight:500; color:#faf7f1; border:1px solid rgba(199,154,59,.65); border-radius:999px; padding:11px 22px; }
+  .pillrow a.first { background:#c79a3b; color:#0b1d30; border-color:#c79a3b; }
+  .statcards { max-width:860px; margin:22px auto 0; padding:0 20px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:680px) { .statcards { grid-template-columns:1fr; } }
+  .statcard { background:#10283f; border:1px solid rgba(199,154,59,.75); border-radius:14px; padding:22px 24px 20px; text-align:left; }
+  .statcard.avg { border-color:rgba(255,255,255,.16); }
+  .statcard .sl { font-size:12px; letter-spacing:3.5px; text-transform:uppercase; color:#e6c87a; font-weight:600; }
+  .statcard.avg .sl { color:#8fa1b5; }
+  .statcard .sv { font-family:'Cormorant Garamond',Georgia,serif; font-size:64px; font-weight:700; color:#e6c87a; line-height:1.05; margin:8px 0 2px; }
+  .statcard .sv small { font-size:26px; font-weight:600; }
+  .statcard.avg .sv { color:#9fb0c3; }
+  .statcard .ss { font-size:13.5px; color:#b9c4d1; line-height:1.5; }
+  .statbar { height:7px; border-radius:99px; background:rgba(255,255,255,.08); margin-top:14px; position:relative; }
+  .statbar i { position:absolute; left:0; top:0; bottom:0; border-radius:99px; background:#c79a3b; display:block; }
+  .statcard.avg .statbar i { background:#c0564f; }
 </style>
 </head>
 <body>
@@ -200,6 +217,27 @@ fbq('track', 'PageView');
     <span class="s">Core $64 &middot; Complete $119 &middot; Ultimate $489</span>
   </a>
 </header>
+
+<!-- ============ 2A. QUICK NAV + RESPONSE-TIME STATS ============ -->
+<div class="pillrow">
+  <a class="first" href="#demo2am">Watch the 2 A.M. lead</a>
+  <a href="#proof">See the proof</a>
+  <a href="#packages">See the toolkit</a>
+</div>
+<div class="statcards">
+  <div class="statcard">
+    <div class="sl">With This System</div>
+    <div class="sv">&lt;15<small> min</small></div>
+    <div class="ss">First response to every lead &mdash; 24/7, nights, weekends, and holidays included.</div>
+    <div class="statbar"><i style="width:2%; min-width:10px;"></i></div>
+  </div>
+  <div class="statcard avg">
+    <div class="sl">Industry Average</div>
+    <div class="sv">917<small> min</small></div>
+    <div class="ss">The average agent&rsquo;s first response time in a national lead-response study &mdash; over 15 hours.</div>
+    <div class="statbar"><i style="width:100%;"></i></div>
+  </div>
+</div>
 
 <!-- ============ 2B. THE 2 A.M. LEAD — LIVE DEMO ============ -->
 <section class="demo2am" id="demo2am">
@@ -267,7 +305,7 @@ fbq('track', 'PageView');
 </section>
 
 <!-- ============ 5B. PROOF — WATCH IT WORK ============ -->
-<div class="secttl">Proof, Not Promises.<br>Watch the Systems Work.</div>
+<div class="secttl" id="proof">Proof, Not Promises.<br>Watch the Systems Work.</div>
 <p class="secsub">No mockups and no stock footage. These are real screen recordings from my own operation &mdash; the same systems this toolkit installs in yours.</p>
 <div class="vidwrap"><div class="vidbox"><video controls playsinline preload="none" poster="toolkit-demo-fub-poster.png" src="toolkit-demo-fub.mp4"></video></div></div>
 <p class="proofcap"><b>A real lead thread.</b> She asked about buying; the system answered in minutes and kept following up &mdash; inside the approval rules, until she was ready to talk. (Her name is blurred for privacy.)</p>
