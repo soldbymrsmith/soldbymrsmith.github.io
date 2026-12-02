@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="data:," />
+    <title>Property Feed — Daniel's Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --navy: #0b1d30;
+        --gold: #c79a3b;
+        --gold-soft: #e9d9ae;
+        --ivory: #faf7f1;
+        --paper: #ffffff;
+        --ink: #1c2733;
+        --ink-soft: #55606c;
+        --line: #e5ddcb;
+        --heart: #d93636;
+        --field: #f4efe3;
+        --shadow: 0 10px 30px rgba(11, 29, 48, 0.12);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --navy: #081523;
+          --ivory: #0d1a29;
+          --paper: #122334;
+          --ink: #f0ead9;
+          --ink-soft: #a9b4c0;
+          --line: #2a3d52;
+          --field: #0b1d30;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; background: var(--ivory); color: var(--ink);
+        font-family: "Jost", "Avenir Next", "Segoe UI", sans-serif;
+        font-size: 16px; line-height: 1.5;
+      }
+      a { color: var(--gold); }
+      img { display: block; max-width: 100%; }
+      header.bar {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--navy); color: #f5efe0;
+        box-shadow: 0 2px 14px rgba(0,0,0,.25);
+      }
+      .bar-inner {
+        max-width: 860px; margin: 0 auto; padding: 12px 16px;
+        display: flex; align-items: center; gap: 12px;
+      }
+      .bar-inner img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+      .bar-inner .t { flex: 1 1 auto; min-width: 0; }
+      .bar-inner .t b {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 21px; display: block; line-height: 1.1;
+      }
+      .bar-inner .t span { font-size: 12.5px; color: var(--gold-soft); letter-spacing: .04em; }
+      .refresh {
+        background: var(--gold); color: #14100a; border: none;
+        border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: 14px;
+      }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 22px 16px 40px; }
+      .status-msg { text-align: center; padding: 70px 24px; color: var(--ink-soft); }
+      .status-msg h1 { font-family: "Cormorant Garamond", Georgia, serif; color: var(--ink); font-size: 30px; margin: 0 0 8px; }
+
+      .client {
+        background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 18px 18px 8px; margin-bottom: 28px;
+      }
+      .client-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+      .client-head h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 27px; margin: 0; line-height: 1.1;
+      }
+      .client-head .code { font-size: 13px; color: var(--ink-soft); }
+      .client-head .feedlink { font-size: 13.5px; margin-left: auto; }
+      .client h3 {
+        font-size: 13px; letter-spacing: .07em; text-transform: uppercase;
+        color: var(--ink-soft); margin: 20px 0 8px;
+      }
+      .listing { border-top: 1px solid var(--line); padding: 13px 0; display: flex; gap: 14px; }
+      .listing img.thumb {
+        width: 92px; height: 70px; object-fit: cover; border-radius: 10px; flex: none;
+        background: var(--field);
+      }
+      .listing .info { flex: 1 1 auto; min-width: 0; }
+      .listing .addr { font-weight: 600; font-size: 16px; }
+      .listing .meta { font-size: 13.5px; color: var(--ink-soft); }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+      .chip {
+        font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+        background: var(--field); border: 1px solid var(--line); color: var(--ink-soft);
+      }
+      .chip.heart { background: #fbe9e9; border-color: #f0c4c4; color: var(--heart); }
+      .chip.pass { background: #eceff3; border-color: #cfd6de; color: #43536a; }
+      .chip.inactive { background: #f3e2e2; color: #7a1f1f; }
+      .listing .comments, .listing .note { font-size: 14.5px; margin-top: 7px; }
+      .listing .comments div { padding: 2px 0; }
+      .listing .comments time, .listing .note time { color: var(--ink-soft); font-size: 12px; margin-left: 6px; }
+      .listing .note { background: var(--field); border-radius: 10px; padding: 8px 11px; }
+      .listing .note b { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); display: block; }
+      .none { color: var(--ink-soft); font-size: 14px; padding: 4px 0 10px; }
+
+      .activity { list-style: none; margin: 0 0 14px; padding: 0; }
+      .activity li {
+        display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line);
+        font-size: 14.5px; align-items: baseline;
+      }
+      .activity .ic { flex: none; width: 22px; text-align: center; }
+      .activity .what { flex: 1 1 auto; min-width: 0; }
+      .activity .what .txt { color: var(--ink-soft); }
+      .activity time { flex: none; color: var(--ink-soft); font-size: 12.5px; }
+      footer.site { text-align: center; padding: 8px 20px 34px; color: var(--ink-soft); font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-inner">
+        <img src="https://soldbymrsmith.com/daniel-avatar.jpg" alt="Daniel Smith" />
+        <div class="t"><b>Property Feed Dashboard</b><span>Daniel Smith · First Team Real Estate</span></div>
+        <button type="button" class="refresh" id="refreshBtn" hidden>Refresh</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div id="status" class="status-msg">Loading…</div>
+      <div id="clients"></div>
+    </main>
+
+    <footer class="site">Daniel Smith · First Team Real Estate · CA DRE #02046381</footer>
+
+    <script src="config.js"></script>
+    <script>
+      "use strict";
+      /* Daniel's dashboard. Gated by ?k=<DASHBOARD_KEY from config.js>.
+         Reads clients, listings and reactions from Supabase REST and
+         replays reactions per listing (newest activity first). */
+
+      var CFG = window.FEED_CONFIG || {};
+      var statusEl = document.getElementById("status");
+      var clientsEl = document.getElementById("clients");
+      var refreshBtn = document.getElementById("refreshBtn");
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function fmtPrice(n) { return n == null ? "" : "$" + Number(n).toLocaleString("en-US"); }
+      function fmtTime(iso) {
+        if (!iso) return "";
+        try {
+          return new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+        } catch (e) { return ""; }
+      }
+
+      function sb(path) {
+        return fetch(CFG.SUPABASE_URL + "/rest/v1/" + path, {
+          headers: {
+            "apikey": CFG.SUPABASE_ANON_KEY,
+            "Authorization": "Bearer " + CFG.SUPABASE_ANON_KEY,
+            "Content-Type": "application/json"
+          }
+        }).then(function (res) {
+          if (!res.ok) return res.text().then(function (t) { throw new Error("Supabase " + res.status + ": " + t); });
+          return res.json();
+        });
+      }
+
+      var KIND_VIEW = {
+        heart:   { icon: "♥", label: "hearted" },
+        unheart: { icon: "♡", label: "un-hearted" },
+        comment: { icon: "💬", label: "commented on" },
+        note:    { icon: "📝", label: "left a note on" },
+        pass:    { icon: "✕", label: "passed on" },
+        restore: { icon: "↩", label: "restored" }
+      };
+
+      function load() {
+        statusEl.hidden = false;
+        statusEl.textContent = "Loading…";
+        clientsEl.innerHTML = "";
+        Promise.all([
+          sb("clients?select=*&order=created_at.asc"),
+          sb("listings?select=*&order=sort.asc,created_at.asc"),
+          sb("reactions?select=*&order=created_at.asc")
+        ]).then(function (results) {
+          render(results[0] || [], results[1] || [], results[2] || []);
+        }).catch(function (err) {
+          console.error(err);
+          statusEl.innerHTML = "<h1>Couldn't load the dashboard</h1>Check the Supabase settings in config.js and refresh.";
+        });
+      }
+
+      function render(clients, listings, reactions) {
+        if (!clients.length) {
+          statusEl.innerHTML = "<h1>No clients yet</h1>Add a client row in Supabase and their feed will show up here.";
+          return;
+        }
+        statusEl.hidden = true;
+        refreshBtn.hidden = false;
+
+        var listingsByClient = {};
+        listings.forEach(function (l) {
+          (listingsByClient[l.client_code] = listingsByClient[l.client_code] || []).push(l);
+        });
+        var listingById = {};
+        listings.forEach(function (l) { listingById[l.id] = l; });
+        var reactionsByClient = {};
+        reactions.forEach(function (r) {
+          (reactionsByClient[r.client_code] = reactionsByClient[r.client_code] || []).push(r);
+        });
+
+        clients.forEach(function (c) {
+          var cListings = listingsByClient[c.code] || [];
+          var cReactions = reactionsByClient[c.code] || [];
+
+          // Derive per-listing state by replaying reactions in order.
+          var st = {};
+          cListings.forEach(function (l) { st[l.id] = { liked: false, hidden: false, comments: [], note: null, lastAt: null }; });
+          cReactions.forEach(function (r) {
+            var s = st[r.listing_id];
+            if (!s) return;
+            s.lastAt = r.created_at;
+            if (r.kind === "heart") s.liked = true;
+            else if (r.kind === "unheart") s.liked = false;
+            else if (r.kind === "pass") s.hidden = true;
+            else if (r.kind === "restore") s.hidden = false;
+            else if (r.kind === "comment") s.comments.push(r);
+            else if (r.kind === "note") s.note = r;
+          });
+
+          var feedUrl = "index.html?c=" + encodeURIComponent(c.code);
+          var html = '<section class="client">' +
+            '<div class="client-head"><h2>' + esc(c.name) + "</h2>" +
+            '<span class="code">code: ' + esc(c.code) + "</span>" +
+            '<a class="feedlink" href="' + esc(feedUrl) + '" target="_blank" rel="noopener">Open their feed ↗</a></div>';
+
+          html += "<h3>Homes</h3>";
+          if (!cListings.length) html += '<div class="none">No listings for this client yet.</div>';
+          cListings.forEach(function (l) {
+            var s = st[l.id];
+            var thumb = (Array.isArray(l.photos) && l.photos.length) ? l.photos[0] : "";
+            html += '<div class="listing">' +
+              (thumb ? '<img class="thumb" loading="lazy" src="' + esc(thumb) + '" alt="" />' : '<span class="thumb"></span>') +
+              '<div class="info">' +
+                '<div class="addr">' + esc(l.address) + (l.city_line ? ' <span style="color:var(--ink-soft);font-weight:400">' + esc(l.city_line) + "</span>" : "") + "</div>" +
+                '<div class="meta">' + esc(fmtPrice(l.price)) +
+                  (l.beds != null ? " · " + l.beds + " bd" : "") +
+                  (l.baths != null ? " / " + Number(l.baths) + " ba" : "") +
+                  (l.sqft != null ? " · " + Number(l.sqft).toLocaleString("en-US") + " sq ft" : "") +
+                  (l.mls ? " · MLS# " + esc(l.mls) : "") + "</div>" +
+                '<div class="chips">' +
+                  (s.liked ? '<span class="chip heart">♥ Hearted</span>' : "") +
+                  (s.hidden ? '<span class="chip pass">✕ Passed</span>' : "") +
+                  (s.comments.length ? '<span class="chip">💬 ' + s.comments.length + " comment" + (s.comments.length > 1 ? "s" : "") + "</span>" : "") +
+                  (s.note ? '<span class="chip">📝 Note</span>' : "") +
+                  (!s.liked && !s.hidden && !s.comments.length && !s.note ? '<span class="chip">No reaction yet</span>' : "") +
+                  (l.active === false ? '<span class="chip inactive">Inactive</span>' : "") +
+                "</div>";
+            if (s.comments.length) {
+              html += '<div class="comments">' + s.comments.map(function (cm) {
+                return "<div>💬 " + esc(cm.text) + "<time>" + esc(fmtTime(cm.created_at)) + "</time></div>";
+              }).join("") + "</div>";
+            }
+            if (s.note) {
+              html += '<div class="note"><b>Private note</b>' + esc(s.note.text) + "<time>" + esc(fmtTime(s.note.created_at)) + "</time></div>";
+            }
+            html += "</div></div>";
+          });
+
+          html += "<h3>Latest activity</h3>";
+          if (!cReactions.length) {
+            html += '<div class="none">No activity yet — reactions will appear here the moment they happen.</div>';
+          } else {
+            var newest = cReactions.slice().reverse().slice(0, 40);
+            html += '<ul class="activity">' + newest.map(function (r) {
+              var v = KIND_VIEW[r.kind] || { icon: "•", label: r.kind };
+              var l = listingById[r.listing_id];
+              var addr = l ? l.address : "(listing removed)";
+              return "<li><span class=\"ic\">" + v.icon + "</span>" +
+                '<span class="what">' + esc(v.label) + " <b>" + esc(addr) + "</b>" +
+                (r.text && (r.kind === "comment" || r.kind === "note") ? ' — <span class="txt">“' + esc(r.text) + "”</span>" : "") +
+                "</span><time>" + esc(fmtTime(r.created_at)) + "</time></li>";
+            }).join("") + "</ul>";
+          }
+
+          html += "</section>";
+          var div = document.createElement("div");
+          div.innerHTML = html;
+          clientsEl.appendChild(div.firstChild);
+        });
+      }
+
+      refreshBtn.addEventListener("click", load);
+
+      /* ---- Gate: nothing renders without the dashboard key ---- */
+      var key = new URLSearchParams(location.search).get("k") || "";
+      if (!CFG.DASHBOARD_KEY || CFG.DASHBOARD_KEY.indexOf("CHANGE-ME") === 0) {
+        statusEl.innerHTML = "<h1>Dashboard not set up</h1>Set DASHBOARD_KEY in config.js first.";
+      } else if (key !== CFG.DASHBOARD_KEY) {
+        statusEl.innerHTML = "<h1>Nothing to see here</h1>This page needs Daniel's dashboard key.";
+      } else if (!CFG.SUPABASE_URL || CFG.SUPABASE_URL.indexOf("YOUR-") === 0) {
+        statusEl.innerHTML = "<h1>Dashboard not connected</h1>Add the Supabase URL and anon key in config.js.";
+      } else {
+        load();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Property Feed — Homes Picked for You by Daniel Smith</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --navy: #0b1d30;
+        --navy-2: #12293f;
+        --gold: #c79a3b;
+        --gold-soft: #e9d9ae;
+        --ivory: #faf7f1;
+        --paper: #ffffff;
+        --ink: #1c2733;
+        --ink-soft: #55606c;
+        --line: #e5ddcb;
+        --heart: #d93636;
+        --field: #f4efe3;
+        --shadow: 0 10px 30px rgba(11, 29, 48, 0.12);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --navy: #081523;
+          --navy-2: #0e2236;
+          --ivory: #0d1a29;
+          --paper: #122334;
+          --ink: #f0ead9;
+          --ink-soft: #a9b4c0;
+          --line: #2a3d52;
+          --field: #0b1d30;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--ink);
+        font-family: "Jost", "Avenir Next", "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      button, input, textarea { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      a { color: var(--gold); }
+      img { display: block; max-width: 100%; }
+
+      /* ---------- Sticky agent bar ---------- */
+      .agent-bar {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--navy);
+        color: #f5efe0;
+        box-shadow: 0 2px 14px rgba(0,0,0,.25);
+      }
+      .agent-bar-inner {
+        max-width: 640px; margin: 0 auto;
+        display: flex; align-items: center; gap: 12px;
+        padding: 10px 14px;
+      }
+      .agent-bar img.avatar {
+        width: 46px; height: 46px; border-radius: 50%;
+        object-fit: cover; border: 2px solid var(--gold);
+        flex: none;
+      }
+      .agent-id { flex: 1 1 auto; min-width: 0; }
+      .agent-id .name {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 21px; font-weight: 700; line-height: 1.1;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .agent-id .firm { font-size: 12.5px; letter-spacing: .04em; color: var(--gold-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .bar-actions { display: flex; gap: 8px; flex: none; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+        min-height: 40px; padding: 8px 14px;
+        border-radius: 999px; border: 1px solid transparent;
+        font-weight: 600; font-size: 14.5px; text-decoration: none;
+        transition: transform .12s ease, background .15s ease;
+      }
+      .btn:active { transform: scale(.97); }
+      .btn-call { background: transparent; border-color: rgba(233,217,174,.55); color: #f5efe0; }
+      .btn-send { background: var(--gold); color: #14100a; position: relative; }
+      .btn-send .count {
+        position: absolute; top: -7px; right: -5px;
+        background: #14100a; color: var(--gold-soft);
+        border: 2px solid var(--navy);
+        border-radius: 999px; min-width: 21px; height: 21px;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 11.5px; padding: 0 5px;
+      }
+      .btn-send .count[hidden] { display: none; }
+      .btn-send svg { width: 16px; height: 16px; }
+      @media (max-width: 430px) {
+        .btn-call .label { display: none; }
+        .btn-call { padding: 8px 10px; min-height: 38px; }
+        .btn-send { padding: 8px 10px; font-size: 13px; min-height: 38px; }
+        .btn-send > svg { display: none; }
+        .agent-bar-inner { gap: 9px; padding: 8px 12px; }
+        .agent-bar img.avatar { width: 40px; height: 40px; }
+        .agent-id .name { font-size: 18px; }
+        .agent-id .firm { font-size: 10px; letter-spacing: 0; }
+      }
+
+      /* ---------- Intro ---------- */
+      .wrap { max-width: 640px; margin: 0 auto; padding: 0 14px; }
+      .intro { padding: 26px 4px 6px; text-align: center; }
+      .intro h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(30px, 7.5vw, 40px); font-weight: 700;
+        line-height: 1.08; margin: 0 0 10px; color: var(--ink);
+      }
+      .intro h1 em { color: var(--gold); font-style: italic; }
+      .intro p { margin: 0 auto; max-width: 52ch; color: var(--ink-soft); font-size: 15.5px; }
+      .intro .howto {
+        display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+        margin-top: 16px;
+      }
+      .howto span {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: var(--paper); border: 1px solid var(--line);
+        border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--ink-soft);
+      }
+      .howto svg { width: 15px; height: 15px; flex: none; }
+
+      /* ---------- Property cards ---------- */
+      .feed { display: flex; flex-direction: column; gap: 26px; padding: 22px 0 8px; }
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .card-head {
+        display: flex; align-items: center; gap: 10px;
+        padding: 12px 14px;
+      }
+      .card-head img.mini {
+        width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
+        border: 2px solid var(--gold); flex: none;
+      }
+      .card-head .who { flex: 1 1 auto; min-width: 0; line-height: 1.25; }
+      .card-head .who b { font-weight: 600; font-size: 14.5px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .card-head .who span { font-size: 12.5px; color: var(--ink-soft); }
+      .badge {
+        flex: none; background: var(--gold); color: #171106;
+        font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+        padding: 5px 10px; border-radius: 999px;
+      }
+      .remove-btn {
+        flex: none; width: 36px; height: 36px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--paper);
+        color: var(--ink-soft); font-size: 16px; line-height: 1;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .remove-btn:active { background: var(--field); }
+
+      .media { position: relative; background: #0a0f14; }
+      .track {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      }
+      .track::-webkit-scrollbar { display: none; }
+      .track figure {
+        margin: 0; flex: 0 0 100%; scroll-snap-align: start;
+        aspect-ratio: 4 / 3; position: relative;
+      }
+      .track img { width: 100%; height: 100%; object-fit: cover; }
+      .counter {
+        position: absolute; top: 10px; right: 10px; z-index: 3;
+        background: rgba(8, 15, 23, .72); color: #fff;
+        font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 999px;
+        pointer-events: none;
+      }
+      .nav-arrow {
+        position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+        width: 38px; height: 38px; border-radius: 50%; border: none;
+        background: rgba(8, 15, 23, .55); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .nav-arrow.prev { left: 8px; } .nav-arrow.next { right: 8px; }
+      .nav-arrow svg { width: 18px; height: 18px; }
+      @media (hover: none) { .nav-arrow { display: none; } }
+      .dots {
+        position: absolute; left: 0; right: 0; bottom: 8px; z-index: 3;
+        display: flex; gap: 5px; justify-content: center; pointer-events: none;
+      }
+      .dots i {
+        width: 6px; height: 6px; border-radius: 50%;
+        background: rgba(255,255,255,.45); transition: background .15s ease, transform .15s ease;
+      }
+      .dots i.on { background: #fff; transform: scale(1.25); }
+
+      .card-body { padding: 14px 16px 16px; }
+      .price {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 30px; font-weight: 700; line-height: 1.05; color: var(--ink);
+      }
+      .addr { font-size: 17px; font-weight: 600; margin-top: 2px; }
+      .city { color: var(--ink-soft); font-size: 14px; }
+      .specs {
+        display: flex; flex-wrap: wrap; gap: 6px 14px;
+        margin: 10px 0 4px; font-size: 14px; color: var(--ink-soft);
+      }
+      .specs b { color: var(--ink); font-weight: 600; }
+      .desc { font-size: 15px; color: var(--ink); margin: 10px 0 0; }
+      .mls { font-size: 12.5px; color: var(--ink-soft); margin-top: 10px; letter-spacing: .02em; }
+      .card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .btn-tour, .btn-dir {
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600;
+        text-decoration: none; border: 1px solid var(--gold);
+      }
+      .btn-tour { background: var(--navy); color: #f5efe0; border-color: var(--navy); }
+      .btn-dir { background: transparent; color: var(--ink); }
+      .btn-tour svg, .btn-dir svg { width: 15px; height: 15px; }
+
+      /* ---------- Reactions ---------- */
+      .actions {
+        display: flex; align-items: center; gap: 6px;
+        border-top: 1px solid var(--line);
+        padding: 8px 10px 4px; margin-top: 14px;
+      }
+      .icon-btn {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: none; border: none; padding: 7px 9px; border-radius: 10px;
+        color: var(--ink-soft); font-size: 13.5px; font-weight: 500;
+      }
+      .icon-btn svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+      .icon-btn.liked { color: var(--heart); }
+      .icon-btn.liked svg { fill: var(--heart); stroke: var(--heart); }
+      .liked-note { font-size: 13.5px; color: var(--heart); font-weight: 600; padding: 2px 16px 0; }
+      .liked-note[hidden] { display: none; }
+
+      .comments { padding: 6px 16px 0; }
+      .comment { font-size: 14.5px; padding: 5px 0; border: none; }
+      .comment b { font-weight: 600; }
+      .comment time { color: var(--ink-soft); font-size: 12px; margin-left: 6px; }
+      .comment-form { display: flex; gap: 8px; padding: 8px 16px 4px; }
+      .comment-form input {
+        flex: 1 1 auto; min-width: 0;
+        background: var(--field); border: 1px solid var(--line); border-radius: 999px;
+        padding: 9px 14px; font-size: 14.5px;
+      }
+      .comment-form button {
+        flex: none; background: none; border: none; color: var(--gold);
+        font-weight: 600; font-size: 14.5px; padding: 6px 4px;
+      }
+      .note-box { padding: 10px 16px 16px; }
+      .note-box label { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+      .note-box textarea {
+        width: 100%; min-height: 62px; resize: vertical;
+        background: var(--field); border: 1px solid var(--line); border-radius: 12px;
+        padding: 10px 12px; font-size: 14.5px;
+      }
+      .note-row { display: flex; align-items: center; gap: 10px; margin-top: 7px; }
+      .note-save {
+        background: var(--navy); color: #f5efe0; border: none;
+        padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 13.5px;
+      }
+      .note-status { font-size: 12.5px; color: var(--ink-soft); }
+
+      /* ---------- Hidden homes / undo / status ---------- */
+      .hidden-panel {
+        background: var(--paper); border: 1px dashed var(--line); border-radius: var(--radius);
+        padding: 14px 16px; margin: 4px 0 26px;
+      }
+      .hidden-panel[hidden] { display: none; }
+      .hidden-panel h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 20px; margin: 0 0 8px;
+      }
+      .hidden-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 14.5px; }
+      .hidden-item span { flex: 1 1 auto; min-width: 0; }
+      .hidden-item button {
+        flex: none; background: transparent; border: 1px solid var(--gold); color: var(--ink);
+        border-radius: 999px; padding: 6px 13px; font-weight: 600; font-size: 13px;
+      }
+      .undo-bar {
+        position: fixed; left: 50%; transform: translateX(-50%) translateY(20px);
+        bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 60;
+        background: var(--navy); color: #f5efe0;
+        padding: 11px 12px 11px 18px; border-radius: 999px;
+        display: flex; align-items: center; gap: 14px;
+        font-size: 14px; box-shadow: var(--shadow);
+        opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+        max-width: calc(100vw - 28px);
+      }
+      .undo-bar.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+      .undo-bar button { background: none; border: none; color: var(--gold-soft); font-weight: 700; font-size: 14px; padding: 4px 6px; }
+      .toast {
+        position: fixed; left: 50%; transform: translateX(-50%);
+        top: 74px; z-index: 70;
+        background: #7a1f1f; color: #fff; font-size: 13.5px;
+        padding: 9px 16px; border-radius: 999px; box-shadow: var(--shadow);
+        max-width: calc(100vw - 28px); text-align: center;
+      }
+      .toast[hidden] { display: none; }
+
+      /* ---------- Send bar + footer ---------- */
+      .send-bar {
+        position: sticky; bottom: 0; z-index: 50;
+        background: linear-gradient(transparent, var(--ivory) 38%);
+        padding: 18px 14px calc(12px + env(safe-area-inset-bottom));
+      }
+      .send-bar .btn-send {
+        width: 100%; max-width: 612px; margin: 0 auto; display: flex;
+        min-height: 52px; font-size: 16px; border-radius: 999px;
+        box-shadow: var(--shadow); position: relative;
+      }
+      .send-bar .count {
+        position: absolute; top: -8px; right: 14px;
+        background: #14100a; color: var(--gold-soft);
+        border-radius: 999px; min-width: 22px; height: 22px;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 12px; padding: 0 6px;
+      }
+      .send-bar .count[hidden] { display: none; }
+      .send-note { text-align: center; font-size: 12.5px; color: var(--ink-soft); margin-top: 8px; }
+      footer.site {
+        text-align: center; padding: 10px 20px 34px; color: var(--ink-soft); font-size: 13px;
+      }
+      footer.site .fname {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 19px; font-weight: 700; color: var(--ink);
+      }
+      .status-msg { text-align: center; padding: 60px 24px; color: var(--ink-soft); font-size: 16px; }
+      .status-msg h1 { font-family: "Cormorant Garamond", Georgia, serif; color: var(--ink); font-size: 30px; margin: 0 0 8px; }
+    </style>
+  </head>
+  <body>
+    <header class="agent-bar">
+      <div class="agent-bar-inner">
+        <img class="avatar" src="https://soldbymrsmith.com/daniel-avatar.jpg" alt="Daniel Smith" />
+        <div class="agent-id">
+          <div class="name">Daniel Smith</div>
+          <div class="firm">First Team Real Estate · DRE #02046381</div>
+        </div>
+        <div class="bar-actions">
+          <a class="btn btn-call" href="tel:+13105703057" aria-label="Call Daniel Smith">
+            <span aria-hidden="true">☎</span><span class="label">310-570-3057</span>
+          </a>
+          <a class="btn btn-send" id="sendBtnTop" href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.4 21.4 23.5 12 2.4 2.6l-.01 7.53L17 12 2.39 13.87z"/></svg>
+            <span>Send feedback</span>
+            <span class="count" id="sendCountTop" hidden>0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="intro" id="intro" hidden>
+        <h1>Homes picked for <em id="clientFirst">you</em></h1>
+        <p id="introText"></p>
+        <div class="howto">
+          <span>♥ Heart the ones you love</span>
+          <span>💬 Comment or leave a private note</span>
+          <span>✕ Pass on the ones that aren't it</span>
+          <span>Everything saves automatically — Daniel sees it live</span>
+        </div>
+      </section>
+
+      <div id="status" class="status-msg">Loading your homes…</div>
+      <section class="feed" id="feed"></section>
+
+      <section class="hidden-panel" id="hiddenPanel" hidden>
+        <h2>Hidden homes (<span id="hiddenCount">0</span>)</h2>
+        <div id="hiddenList"></div>
+      </section>
+    </main>
+
+    <div class="send-bar" id="sendBar" hidden>
+      <a class="btn-send" id="sendBtn" href="#">
+        <span>Send my feedback to Daniel</span>
+        <span class="count" id="sendCount" hidden>0</span>
+      </a>
+      <div class="send-note">Bonus: text Daniel a summary. Your hearts, comments &amp; notes already save on their own.</div>
+    </div>
+
+    <footer class="site">
+      <div class="fname">Daniel Smith</div>
+      First Team Real Estate · 310-570-3057<br />
+      CA DRE #02046381<br />
+      Listing data courtesy of CRMLS. Information deemed reliable but not guaranteed.
+    </footer>
+
+    <div class="undo-bar" id="undoBar" role="status">
+      <span id="undoText"></span>
+      <button type="button" id="undoBtn">Undo</button>
+    </div>
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="config.js"></script>
+    <script>
+      "use strict";
+      /* Server-backed Property Feed.
+         Reads ?c=<client code>, loads the client + listings +
+         reactions from Supabase REST, and writes every reaction
+         (heart/unheart/comment/note/pass/restore) back as a new
+         row in `reactions`. State is derived by replaying the
+         reaction rows in created_at order, so it persists across
+         visits and devices. */
+
+      var CFG = window.FEED_CONFIG || {};
+      var AGENT_PHONE_SMS = "+13105703057";
+
+      var params = new URLSearchParams(location.search);
+      var CLIENT_CODE = params.get("c") || "";
+
+      var statusEl = document.getElementById("status");
+      var feedEl = document.getElementById("feed");
+      var introEl = document.getElementById("intro");
+      var hiddenPanel = document.getElementById("hiddenPanel");
+      var hiddenList = document.getElementById("hiddenList");
+      var hiddenCount = document.getElementById("hiddenCount");
+      var sendBar = document.getElementById("sendBar");
+      var toastEl = document.getElementById("toast");
+
+      var client = null;              // { code, name }
+      var listings = [];              // listing rows, sort order
+      var state = {};                 // listingId -> { liked, comments:[{text,at}], note, noteAt, hidden }
+      var cardApi = {};               // listingId -> { refresh, hide, show }
+
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toast._t);
+        toast._t = setTimeout(function () { toastEl.hidden = true; }, 4200);
+      }
+
+      /* ---------------- Supabase REST helpers ---------------- */
+      function sb(path, options) {
+        var opts = options || {};
+        var headers = {
+          "apikey": CFG.SUPABASE_ANON_KEY,
+          "Authorization": "Bearer " + CFG.SUPABASE_ANON_KEY,
+          "Content-Type": "application/json"
+        };
+        if (opts.headers) { for (var k in opts.headers) headers[k] = opts.headers[k]; }
+        return fetch(CFG.SUPABASE_URL + "/rest/v1/" + path, {
+          method: opts.method || "GET",
+          headers: headers,
+          body: opts.body ? JSON.stringify(opts.body) : undefined
+        }).then(function (res) {
+          if (!res.ok) {
+            return res.text().then(function (t) { throw new Error("Supabase " + res.status + ": " + t); });
+          }
+          return res.status === 204 ? null : res.json();
+        });
+      }
+
+      function postReaction(listingId, kind, text) {
+        return sb("reactions", {
+          method: "POST",
+          headers: { "Prefer": "return=representation" },
+          body: { client_code: CLIENT_CODE, listing_id: listingId, kind: kind, text: text || null }
+        }).catch(function (err) {
+          console.error(err);
+          toast("Couldn't save just now — check your connection and try again.");
+          throw err;
+        });
+      }
+
+      /* ---------------- State ---------------- */
+      function blankState() { return { liked: false, comments: [], note: "", noteAt: null, hidden: false }; }
+
+      function applyReaction(st, r) {
+        if (r.kind === "heart") st.liked = true;
+        else if (r.kind === "unheart") st.liked = false;
+        else if (r.kind === "pass") st.hidden = true;
+        else if (r.kind === "restore") st.hidden = false;
+        else if (r.kind === "comment") st.comments.push({ text: r.text || "", at: r.created_at });
+        else if (r.kind === "note") { st.note = r.text || ""; st.noteAt = r.created_at; }
+      }
+
+      function feedbackCount() {
+        var n = 0;
+        listings.forEach(function (p) {
+          var st = state[p.id];
+          if (!st) return;
+          if (st.liked) n++;
+          n += st.comments.length;
+          if (st.note) n++;
+          if (st.hidden) n++;
+        });
+        return n;
+      }
+
+      function refreshSendCounts() {
+        var n = feedbackCount();
+        [["sendCount", n], ["sendCountTop", n]].forEach(function (pair) {
+          var el = document.getElementById(pair[0]);
+          if (el) { el.textContent = pair[1]; el.hidden = pair[1] === 0; }
+        });
+      }
+
+      function fmtPrice(n) {
+        if (n == null) return "";
+        return "$" + Number(n).toLocaleString("en-US");
+      }
+      function fmtNum(n) {
+        if (n == null || n === "") return "";
+        return Number(n).toLocaleString("en-US");
+      }
+      function fmtBaths(b) {
+        if (b == null) return "";
+        var v = Number(b);
+        return (v % 1 === 0 ? String(v) : String(v));
+      }
+      function fmtTime(iso) {
+        if (!iso) return "";
+        try {
+          return new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+        } catch (e) { return ""; }
+      }
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      /* ---------------- Load ---------------- */
+      function load() {
+        if (!CLIENT_CODE) {
+          statusEl.innerHTML = "<h1>This link looks incomplete</h1>Your feed link is missing its code. Ask Daniel to resend your personal link.";
+          return;
+        }
+        if (!CFG.SUPABASE_URL || CFG.SUPABASE_URL.indexOf("YOUR-") === 0 || !CFG.SUPABASE_ANON_KEY || CFG.SUPABASE_ANON_KEY.indexOf("YOUR-") === 0) {
+          statusEl.innerHTML = "<h1>Feed not live yet</h1>This page is built but not connected. Daniel — add the Supabase URL and anon key in config.js.";
+          return;
+        }
+        var codeQ = "code=eq." + encodeURIComponent(CLIENT_CODE);
+        sb("clients?select=code,name&" + codeQ)
+          .then(function (rows) {
+            if (!rows || !rows.length) {
+              statusEl.innerHTML = "<h1>We couldn't find this feed</h1>This link doesn't match any client feed. Ask Daniel to check the link and resend it.";
+              throw new Error("client not found");
+            }
+            client = rows[0];
+            return Promise.all([
+              sb("listings?select=*&client_code=eq." + encodeURIComponent(CLIENT_CODE) + "&active=eq.true&order=sort.asc,created_at.asc"),
+              sb("reactions?select=*&client_code=eq." + encodeURIComponent(CLIENT_CODE) + "&order=created_at.asc")
+            ]);
+          })
+          .then(function (results) {
+            if (!results) return;
+            listings = results[0] || [];
+            var reactions = results[1] || [];
+            listings.forEach(function (p) { state[p.id] = blankState(); });
+            reactions.forEach(function (r) {
+              if (state[r.listing_id]) applyReaction(state[r.listing_id], r);
+            });
+            render();
+          })
+          .catch(function (err) {
+            if (err && err.message === "client not found") return;
+            console.error(err);
+            statusEl.innerHTML = "<h1>Something went wrong loading your homes</h1>Please check your connection and refresh. If it keeps happening, text Daniel at 310-570-3057.";
+          });
+      }
+
+      /* ---------------- Render ---------------- */
+      var ICONS = {
+        heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+        comment: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+        pin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+        play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>',
+        chevL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>',
+        chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>'
+      };
+
+      function render() {
+        var first = (client.name || "").split(" ")[0];
+        document.getElementById("clientFirst").textContent = first || "you";
+        document.getElementById("introText").textContent =
+          "Hi " + first + " — here are the homes Daniel lined up for you. Heart the ones that stand out, " +
+          "leave a comment or a private note on any of them, and pass on the ones that aren't it. " +
+          "Everything saves automatically, so Daniel sees your picks live.";
+        introEl.hidden = false;
+        statusEl.hidden = true;
+        sendBar.hidden = false;
+        feedEl.innerHTML = "";
+        listings.forEach(function (p) { feedEl.appendChild(buildCard(p)); });
+        if (!listings.length) {
+          statusEl.hidden = false;
+          statusEl.innerHTML = "<h1>No homes yet</h1>Daniel hasn't added homes to your feed yet — check back soon.";
+        }
+        refreshHiddenPanel();
+        refreshSendCounts();
+      }
+
+      function specBits(p) {
+        var bits = [];
+        if (p.beds != null) bits.push("<span><b>" + p.beds + "</b> bd</span>");
+        if (p.baths != null) bits.push("<span><b>" + fmtBaths(p.baths) + "</b> ba</span>");
+        if (p.sqft != null) bits.push("<span><b>" + fmtNum(p.sqft) + "</b> sq ft</span>");
+        if (p.lot_sqft != null) bits.push("<span><b>" + fmtNum(p.lot_sqft) + "</b> sq ft lot</span>");
+        if (p.year_built != null) bits.push("<span>Built <b>" + p.year_built + "</b></span>");
+        if (p.garage) bits.push("<span>" + esc(p.garage) + "</span>");
+        return bits.join("");
+      }
+
+      function buildCard(p) {
+        var st = state[p.id];
+        var card = document.createElement("article");
+        card.className = "card";
+        card.id = "card-" + p.id;
+
+        var photos = Array.isArray(p.photos) ? p.photos : [];
+        var figures = photos.map(function (src) {
+          return '<figure><img loading="lazy" src="' + esc(src) + '" alt="' + esc(p.address) + '" /></figure>';
+        }).join("");
+        var dots = photos.map(function (_, i) { return '<i class="' + (i === 0 ? "on" : "") + '"></i>'; }).join("");
+        var fullAddr = (p.address || "") + (p.city_line ? ", " + p.city_line : "");
+        var dirUrl = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(fullAddr);
+
+        card.innerHTML =
+          '<div class="card-head">' +
+            '<img class="mini" src="https://soldbymrsmith.com/daniel-avatar.jpg" alt="" />' +
+            '<div class="who"><b>Daniel Smith</b><span>First Team Real Estate</span></div>' +
+            (p.badge ? '<span class="badge">' + esc(p.badge) + "</span>" : "") +
+            '<button type="button" class="remove-btn" aria-label="Remove this home" title="Not for me — remove">✕</button>' +
+          "</div>" +
+          '<div class="media">' +
+            '<div class="track">' + figures + "</div>" +
+            (photos.length > 1 ? '<span class="counter">1 / ' + photos.length + "</span>" +
+              '<button type="button" class="nav-arrow prev" aria-label="Previous photo">' + ICONS.chevL + "</button>" +
+              '<button type="button" class="nav-arrow next" aria-label="Next photo">' + ICONS.chevR + "</button>" +
+              '<div class="dots">' + dots + "</div>" : "") +
+          "</div>" +
+          '<div class="card-body">' +
+            '<div class="price">' + esc(fmtPrice(p.price)) + "</div>" +
+            '<div class="addr">' + esc(p.address) + "</div>" +
+            '<div class="city">' + esc(p.city_line || "") + "</div>" +
+            '<div class="specs">' + specBits(p) + "</div>" +
+            (p.description ? '<p class="desc">' + esc(p.description) + "</p>" : "") +
+            (p.mls ? '<div class="mls">MLS# ' + esc(p.mls) + "</div>" : "") +
+            '<div class="card-links">' +
+              (p.tour_url ? '<a class="btn-tour" href="' + esc(p.tour_url) + '" target="_blank" rel="noopener">' + ICONS.play + "<span>3D Tour</span></a>" : "") +
+              '<a class="btn-dir" href="' + dirUrl + '" target="_blank" rel="noopener">' + ICONS.pin + "<span>Directions</span></a>" +
+            "</div>" +
+          "</div>" +
+          '<div class="actions">' +
+            '<button type="button" class="icon-btn heart-btn" aria-pressed="false">' + ICONS.heart + "<span>Heart</span></button>" +
+            '<button type="button" class="icon-btn comment-focus">' + ICONS.comment + "<span>Comment</span></button>" +
+          "</div>" +
+          '<div class="liked-note" hidden>You hearted this home ♥</div>' +
+          '<div class="comments"></div>' +
+          '<form class="comment-form"><input type="text" placeholder="Add a comment…" autocomplete="off" /><button type="submit">Post</button></form>' +
+          '<div class="note-box"><label for="note-' + p.id + '">Private note for Daniel</label>' +
+            '<textarea id="note-' + p.id + '" placeholder="Only Daniel sees this — questions, deal-breakers, anything…"></textarea>' +
+            '<div class="note-row"><button type="button" class="note-save">Save note</button><span class="note-status"></span></div>' +
+          "</div>";
+
+        var track = card.querySelector(".track");
+        var counter = card.querySelector(".counter");
+        var dotEls = card.querySelectorAll(".dots i");
+        function currentIdx() {
+          return track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0;
+        }
+        track.addEventListener("scroll", function () {
+          var i = currentIdx();
+          if (counter) counter.textContent = (i + 1) + " / " + photos.length;
+          dotEls.forEach(function (d, j) { d.classList.toggle("on", j === i); });
+        }, { passive: true });
+        var prev = card.querySelector(".nav-arrow.prev");
+        var next = card.querySelector(".nav-arrow.next");
+        if (prev) prev.addEventListener("click", function () { track.scrollBy({ left: -track.clientWidth, behavior: "smooth" }); });
+        if (next) next.addEventListener("click", function () { track.scrollBy({ left: track.clientWidth, behavior: "smooth" }); });
+        // Double-tap a photo to heart it.
+        var lastTap = 0;
+        track.addEventListener("click", function () {
+          var now = Date.now();
+          if (now - lastTap < 320 && !st.liked) toggleHeart(true);
+          lastTap = now;
+        });
+
+        var heartBtn = card.querySelector(".heart-btn");
+        var likedNote = card.querySelector(".liked-note");
+        var commentsEl = card.querySelector(".comments");
+        var form = card.querySelector(".comment-form");
+        var input = form.querySelector("input");
+        var noteArea = card.querySelector("textarea");
+        var noteStatus = card.querySelector(".note-status");
+        noteArea.value = st.note || "";
+        if (st.noteAt) noteStatus.textContent = "Saved " + fmtTime(st.noteAt);
+
+        function paintHeart() {
+          heartBtn.classList.toggle("liked", st.liked);
+          heartBtn.setAttribute("aria-pressed", st.liked ? "true" : "false");
+          likedNote.hidden = !st.liked;
+        }
+        function paintComments() {
+          commentsEl.innerHTML = st.comments.map(function (c) {
+            return '<div class="comment"><b>' + esc((client.name || "You").split(" ")[0]) + "</b>" + esc(c.text) +
+              (c.at ? "<time>" + esc(fmtTime(c.at)) + "</time>" : "") + "</div>";
+          }).join("");
+        }
+        function toggleHeart(on) {
+          st.liked = on;
+          paintHeart();
+          refreshSendCounts();
+          postReaction(p.id, on ? "heart" : "unheart", null).catch(function () {
+            st.liked = !on; paintHeart(); refreshSendCounts();
+          });
+        }
+        heartBtn.addEventListener("click", function () { toggleHeart(!st.liked); });
+        card.querySelector(".comment-focus").addEventListener("click", function () { input.focus(); });
+
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var text = input.value.trim();
+          if (!text) return;
+          var entry = { text: text, at: new Date().toISOString() };
+          st.comments.push(entry);
+          input.value = "";
+          paintComments();
+          refreshSendCounts();
+          postReaction(p.id, "comment", text).catch(function () {
+            st.comments = st.comments.filter(function (c) { return c !== entry; });
+            paintComments(); refreshSendCounts();
+          });
+        });
+
+        card.querySelector(".note-save").addEventListener("click", function () {
+          var text = noteArea.value.trim();
+          var prevNote = st.note, prevAt = st.noteAt;
+          st.note = text; st.noteAt = new Date().toISOString();
+          noteStatus.textContent = "Saving…";
+          refreshSendCounts();
+          postReaction(p.id, "note", text).then(function () {
+            noteStatus.textContent = "Saved " + fmtTime(st.noteAt);
+          }).catch(function () {
+            st.note = prevNote; st.noteAt = prevAt;
+            noteStatus.textContent = "Couldn't save — try again.";
+            refreshSendCounts();
+          });
+        });
+
+        card.querySelector(".remove-btn").addEventListener("click", function () { hideProperty(p, true); });
+
+        paintHeart();
+        paintComments();
+        if (st.hidden) card.style.display = "none";
+
+        cardApi[p.id] = {
+          show: function () { card.style.display = ""; }
+        };
+        return card;
+      }
+
+      /* ---------------- Pass / restore / undo ---------------- */
+      var undoTimer = null;
+      var undoBar = document.getElementById("undoBar");
+      var undoText = document.getElementById("undoText");
+      var undoBtn = document.getElementById("undoBtn");
+      var lastPassedId = null;
+
+      function hideProperty(p, announce) {
+        var st = state[p.id];
+        st.hidden = true;
+        var card = document.getElementById("card-" + p.id);
+        if (card) card.style.display = "none";
+        refreshHiddenPanel();
+        refreshSendCounts();
+        postReaction(p.id, "pass", null).catch(function () {
+          st.hidden = false;
+          if (card) card.style.display = "";
+          refreshHiddenPanel(); refreshSendCounts();
+        });
+        if (announce) {
+          lastPassedId = p.id;
+          undoText.textContent = "Removed " + p.address;
+          undoBar.classList.add("show");
+          clearTimeout(undoTimer);
+          undoTimer = setTimeout(function () { undoBar.classList.remove("show"); }, 6000);
+        }
+      }
+
+      function restoreProperty(p) {
+        var st = state[p.id];
+        st.hidden = false;
+        var card = document.getElementById("card-" + p.id);
+        if (card) card.style.display = "";
+        refreshHiddenPanel();
+        refreshSendCounts();
+        postReaction(p.id, "restore", null).catch(function () {
+          st.hidden = true;
+          if (card) card.style.display = "none";
+          refreshHiddenPanel(); refreshSendCounts();
+        });
+      }
+
+      undoBtn.addEventListener("click", function () {
+        undoBar.classList.remove("show");
+        clearTimeout(undoTimer);
+        if (!lastPassedId) return;
+        var p = listings.find(function (x) { return x.id === lastPassedId; });
+        if (p) restoreProperty(p);
+        lastPassedId = null;
+      });
+
+      function refreshHiddenPanel() {
+        var hidden = listings.filter(function (p) { return state[p.id] && state[p.id].hidden; });
+        hiddenPanel.hidden = hidden.length === 0;
+        hiddenCount.textContent = hidden.length;
+        hiddenList.innerHTML = "";
+        hidden.forEach(function (p) {
+          var row = document.createElement("div");
+          row.className = "hidden-item";
+          row.innerHTML = "<span>✕ " + esc(p.address) + (p.city_line ? ", " + esc(p.city_line) : "") + " (" + esc(fmtPrice(p.price)) + ")</span>";
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = "Restore";
+          btn.addEventListener("click", function () { restoreProperty(p); });
+          row.appendChild(btn);
+          hiddenList.appendChild(row);
+        });
+      }
+
+      /* ---------------- Feedback SMS (bonus) ---------------- */
+      function composeFeedback() {
+        var lines = ["Hi Daniel — my feedback on the homes:"];
+        listings.forEach(function (p) {
+          var st = state[p.id];
+          if (!st || st.hidden) return;
+          var bits = [];
+          if (st.liked) bits.push("♥ Hearted");
+          st.comments.forEach(function (c) { bits.push("Comment: " + c.text); });
+          if (st.note) bits.push("Note: " + st.note);
+          if (bits.length) lines.push("\n" + p.address + " (" + fmtPrice(p.price) + ")\n  " + bits.join("\n  "));
+        });
+        var passed = listings.filter(function (p) { return state[p.id] && state[p.id].hidden; });
+        if (passed.length) {
+          lines.push("\nPassed on:");
+          passed.forEach(function (p) { lines.push("  ✕ " + p.address + " (" + fmtPrice(p.price) + ")"); });
+        }
+        if (lines.length === 1 && !passed.length) lines.push("(No hearts, comments, or notes yet.)");
+        return lines.join("\n");
+      }
+
+      function sendFeedback(ev) {
+        ev.preventDefault();
+        var body = encodeURIComponent(composeFeedback());
+        location.href = "sms:" + AGENT_PHONE_SMS + "?&body=" + body;
+      }
+      document.getElementById("sendBtn").addEventListener("click", sendFeedback);
+      document.getElementById("sendBtnTop").addEventListener("click", sendFeedback);
+
+      load();
+    </script>
+  </body>
+</html>
