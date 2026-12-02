@@ -100,6 +100,7 @@
         background: var(--field); border: 1px solid var(--line); color: var(--ink-soft);
       }
       .chip.heart { background: #fbe9e9; border-color: #f0c4c4; color: var(--heart); }
+      .chip.tour { background: #f7ecd2; border-color: var(--gold); color: #6d5212; }
       .chip.pass { background: #eceff3; border-color: #cfd6de; color: #43536a; }
       .chip.inactive { background: #f3e2e2; color: #7a1f1f; }
       .listing .comments, .listing .note { font-size: 14.5px; margin-top: 7px; }
@@ -181,7 +182,8 @@
         comment: { icon: "💬", label: "commented on" },
         note:    { icon: "📝", label: "left a note on" },
         pass:    { icon: "✕", label: "passed on" },
-        restore: { icon: "↩", label: "restored" }
+        restore: { icon: "↩", label: "restored" },
+        tour:    { icon: "📅", label: "requested a tour of" }
       };
 
       function load() {
@@ -225,7 +227,7 @@
 
           // Derive per-listing state by replaying reactions in order.
           var st = {};
-          cListings.forEach(function (l) { st[l.id] = { liked: false, hidden: false, comments: [], note: null, lastAt: null }; });
+          cListings.forEach(function (l) { st[l.id] = { liked: false, hidden: false, comments: [], note: null, tours: [], lastAt: null }; });
           cReactions.forEach(function (r) {
             var s = st[r.listing_id];
             if (!s) return;
@@ -236,6 +238,7 @@
             else if (r.kind === "restore") s.hidden = false;
             else if (r.kind === "comment") s.comments.push(r);
             else if (r.kind === "note") s.note = r;
+            else if (r.kind === "tour") s.tours.push(r);
           });
 
           var feedUrl = "index.html?c=" + encodeURIComponent(c.code);
@@ -263,7 +266,8 @@
                   (s.hidden ? '<span class="chip pass">✕ Passed</span>' : "") +
                   (s.comments.length ? '<span class="chip">💬 ' + s.comments.length + " comment" + (s.comments.length > 1 ? "s" : "") + "</span>" : "") +
                   (s.note ? '<span class="chip">📝 Note</span>' : "") +
-                  (!s.liked && !s.hidden && !s.comments.length && !s.note ? '<span class="chip">No reaction yet</span>' : "") +
+                  (s.tours.length ? '<span class="chip tour">📅 Tour requested</span>' : "") +
+                  (!s.liked && !s.hidden && !s.comments.length && !s.note && !s.tours.length ? '<span class="chip">No reaction yet</span>' : "") +
                   (l.active === false ? '<span class="chip inactive">Inactive</span>' : "") +
                 "</div>";
             if (s.comments.length) {
@@ -273,6 +277,11 @@
             }
             if (s.note) {
               html += '<div class="note"><b>Private note</b>' + esc(s.note.text) + "<time>" + esc(fmtTime(s.note.created_at)) + "</time></div>";
+            }
+            if (s.tours.length) {
+              html += '<div class="note"><b>Tour request' + (s.tours.length > 1 ? "s" : "") + "</b>" + s.tours.map(function (t) {
+                return esc(t.text || "(no time given)") + "<time>" + esc(fmtTime(t.created_at)) + "</time>";
+              }).join("<br/>") + "</div>";
             }
             html += "</div></div>";
           });
@@ -288,7 +297,7 @@
               var addr = l ? l.address : "(listing removed)";
               return "<li><span class=\"ic\">" + v.icon + "</span>" +
                 '<span class="what">' + esc(v.label) + " <b>" + esc(addr) + "</b>" +
-                (r.text && (r.kind === "comment" || r.kind === "note") ? ' — <span class="txt">“' + esc(r.text) + "”</span>" : "") +
+                (r.text && (r.kind === "comment" || r.kind === "note" || r.kind === "tour") ? ' — <span class="txt">“' + esc(r.text) + "”</span>" : "") +
                 "</span><time>" + esc(fmtTime(r.created_at)) + "</time></li>";
             }).join("") + "</ul>";
           }

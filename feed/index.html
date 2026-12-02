@@ -224,6 +224,30 @@
       .btn-tour { background: var(--navy); color: #f5efe0; border-color: var(--navy); }
       .btn-dir { background: transparent; color: var(--ink); }
       .btn-tour svg, .btn-dir svg { width: 15px; height: 15px; }
+      .btn-req {
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600;
+        background: var(--gold); color: #14100a; border: 1px solid var(--gold);
+      }
+      .btn-req svg { width: 15px; height: 15px; }
+      .btn-req.requested { background: transparent; color: var(--ink); }
+      .tour-reqs { padding: 2px 16px 0; }
+      .tour-req { font-size: 14.5px; padding: 3px 0; }
+      .tour-req b { color: var(--gold); }
+      .tour-req time { color: var(--ink-soft); font-size: 12px; margin-left: 6px; }
+      .tour-box { padding: 8px 16px 4px; }
+      .tour-box[hidden] { display: none; }
+      .tour-form { display: flex; gap: 8px; }
+      .tour-form input {
+        flex: 1 1 auto; min-width: 0;
+        background: var(--field); border: 1px solid var(--line); border-radius: 999px;
+        padding: 9px 14px; font-size: 14.5px;
+      }
+      .tour-send {
+        flex: none; background: var(--navy); color: #f5efe0; border: none;
+        padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 13.5px;
+      }
+      .tour-status { font-size: 12.5px; color: var(--ink-soft); padding-top: 5px; }
 
       /* ---------- Reactions ---------- */
       .actions {
@@ -366,6 +390,7 @@
         <div class="howto">
           <span>♥ Heart the ones you love</span>
           <span>💬 Comment or leave a private note</span>
+          <span>📅 Request a tour</span>
           <span>✕ Pass on the ones that aren't it</span>
           <span>Everything saves automatically — Daniel sees it live</span>
         </div>
@@ -473,7 +498,7 @@
       }
 
       /* ---------------- State ---------------- */
-      function blankState() { return { liked: false, comments: [], note: "", noteAt: null, hidden: false }; }
+      function blankState() { return { liked: false, comments: [], note: "", noteAt: null, hidden: false, tours: [] }; }
 
       function applyReaction(st, r) {
         if (r.kind === "heart") st.liked = true;
@@ -482,6 +507,7 @@
         else if (r.kind === "restore") st.hidden = false;
         else if (r.kind === "comment") st.comments.push({ text: r.text || "", at: r.created_at });
         else if (r.kind === "note") { st.note = r.text || ""; st.noteAt = r.created_at; }
+        else if (r.kind === "tour") st.tours.push({ text: r.text || "", at: r.created_at });
       }
 
       function feedbackCount() {
@@ -492,6 +518,7 @@
           if (st.liked) n++;
           n += st.comments.length;
           if (st.note) n++;
+          n += st.tours.length;
           if (st.hidden) n++;
         });
         return n;
@@ -576,6 +603,7 @@
         comment: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
         pin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
         play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>',
+        cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.8V6M16 2.8V6"/></svg>',
         chevL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>',
         chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>'
       };
@@ -649,6 +677,7 @@
             '<div class="card-links">' +
               (p.tour_url ? '<a class="btn-tour" href="' + esc(p.tour_url) + '" target="_blank" rel="noopener">' + ICONS.play + "<span>3D Tour</span></a>" : "") +
               '<a class="btn-dir" href="' + dirUrl + '" target="_blank" rel="noopener">' + ICONS.pin + "<span>Directions</span></a>" +
+              '<button type="button" class="btn-req">' + ICONS.cal + "<span>Request a Tour</span></button>" +
             "</div>" +
           "</div>" +
           '<div class="actions">' +
@@ -661,7 +690,9 @@
           '<div class="note-box"><label for="note-' + p.id + '">Private note for Daniel</label>' +
             '<textarea id="note-' + p.id + '" placeholder="Only Daniel sees this — questions, deal-breakers, anything…"></textarea>' +
             '<div class="note-row"><button type="button" class="note-save">Save note</button><span class="note-status"></span></div>' +
-          "</div>";
+          "</div>" +
+          '<div class="tour-reqs"></div>' +
+          '<div class="tour-box" hidden><form class="tour-form"><input type="text" placeholder="Preferred day & time — e.g. Saturday ~11 AM" autocomplete="off" /><button type="submit" class="tour-send">Send request</button></form><div class="tour-status"></div></div>';
 
         var track = card.querySelector(".track");
         var counter = card.querySelector(".counter");
@@ -748,10 +779,49 @@
           });
         });
 
+        var tourBtn = card.querySelector(".btn-req");
+        var tourBox = card.querySelector(".tour-box");
+        var tourForm = card.querySelector(".tour-form");
+        var tourInput = tourForm.querySelector("input");
+        var tourStatus = card.querySelector(".tour-status");
+        var tourReqs = card.querySelector(".tour-reqs");
+        function paintTours() {
+          tourReqs.innerHTML = st.tours.map(function (t) {
+            return '<div class="tour-req">📅 <b>Tour requested</b> — ' + esc(t.text || "No time specified") +
+              (t.at ? "<time>" + esc(fmtTime(t.at)) + "</time>" : "") + "</div>";
+          }).join("");
+          var lbl = tourBtn.querySelector("span");
+          if (st.tours.length) { tourBtn.classList.add("requested"); lbl.textContent = "Request another time"; }
+          else { tourBtn.classList.remove("requested"); lbl.textContent = "Request a Tour"; }
+        }
+        tourBtn.addEventListener("click", function () {
+          tourBox.hidden = !tourBox.hidden;
+          if (!tourBox.hidden) tourInput.focus();
+        });
+        tourForm.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var text = tourInput.value.trim();
+          if (!text) { tourStatus.textContent = "Add a day or time first — even a rough one helps."; return; }
+          var entry = { text: text, at: new Date().toISOString() };
+          st.tours.push(entry);
+          tourInput.value = "";
+          tourStatus.textContent = "Sending…";
+          paintTours();
+          refreshSendCounts();
+          postReaction(p.id, "tour", text).then(function () {
+            tourStatus.textContent = "Sent — Daniel will confirm your tour shortly.";
+          }).catch(function () {
+            st.tours = st.tours.filter(function (t) { return t !== entry; });
+            paintTours(); refreshSendCounts();
+            tourStatus.textContent = "Couldn't send — try again.";
+          });
+        });
+
         card.querySelector(".remove-btn").addEventListener("click", function () { hideProperty(p, true); });
 
         paintHeart();
         paintComments();
+        paintTours();
         if (st.hidden) card.style.display = "none";
 
         cardApi[p.id] = {
@@ -839,6 +909,7 @@
           if (st.liked) bits.push("♥ Hearted");
           st.comments.forEach(function (c) { bits.push("Comment: " + c.text); });
           if (st.note) bits.push("Note: " + st.note);
+          st.tours.forEach(function (t) { bits.push("Tour requested: " + t.text); });
           if (bits.length) lines.push("\n" + p.address + " (" + fmtPrice(p.price) + ")\n  " + bits.join("\n  "));
         });
         var passed = listings.filter(function (p) { return state[p.id] && state[p.id].hidden; });
