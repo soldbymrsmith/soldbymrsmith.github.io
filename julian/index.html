@@ -47,7 +47,7 @@
   html{scroll-behavior:smooth}
   body{
     margin:0;
-    background:var(--ivory);
+    background:var(--#17171c);
     color:var(--ink);
     font-family:"Jost", system-ui, sans-serif;
     font-weight:400;
@@ -77,13 +77,13 @@
   .hero-img{width:100%; height:min(68vh,620px); object-fit:cover; display:block}
   .hero-shade{
     position:absolute; inset:0;
-    background:linear-gradient(to top, rgba(11,29,48,.92) 0%, rgba(11,29,48,.45) 42%, rgba(11,29,48,.05) 70%);
+    background:linear-gradient(to top, rgba(23,23,28,0.92) 0%, rgba(23,23,28,0.45) 42%, rgba(23,23,28,0.05) 70%);
     display:flex; align-items:flex-end;
   }
   .hero-inner{width:100%; max-width:1120px; margin:0 auto; padding:28px 20px 30px; color:#faf7f1}
   .badge{
     display:inline-block;
-    background:var(--gold); color:#0b1d30;
+    background:var(--gold); color:#e4e4e7;
     font-size:.78rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase;
     padding:7px 14px; border-radius:2px; margin-bottom:14px;
   }
@@ -99,13 +99,13 @@
     font-family:"Jost",sans-serif; font-size:1rem; font-weight:500; letter-spacing:.02em;
     text-decoration:none; border-radius:3px; border:1px solid transparent; cursor:pointer;
   }
-  .btn-gold{background:var(--gold); color:#0b1d30}
+  .btn-gold{background:var(--gold); color:#e4e4e7}
   .btn-gold:hover{background:#d8ab4c}
-  .btn-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.55)}
-  .btn-ghost:hover{border-color:#fff}
+  .btn-ghost{background:transparent; color:#fff; border-color:rgba(44,44,53,0.55)}
+  .btn-ghost:hover{border-color:#2c2c35}
   .btn-navy{background:var(--navy); color:#faf7f1}
   .btn-navy:hover{background:var(--navy-2)}
-  @media (prefers-color-scheme: dark){ .btn-navy{background:var(--gold); color:#0b1d30} }
+  @media (prefers-color-scheme: dark){ .btn-navy{background:var(--gold); color:#e4e4e7} }
 
   /* ---------- stat bar ---------- */
   .statbar{
@@ -157,7 +157,7 @@
   .g-item:hover img, .g-item:focus-visible img{transform:scale(1.04); opacity:.92}
   .g-num{
     position:absolute; left:8px; bottom:8px;
-    background:rgba(11,29,48,.78); color:#f5efe2;
+    background:rgba(23,23,28,0.78); color:#f5efe2;
     font-size:.72rem; letter-spacing:.08em; padding:3px 8px; border-radius:2px;
   }
   .gallery-hint{color:var(--muted); font-size:.9rem; margin-top:12px}
@@ -227,14 +227,14 @@
   .foot-contact a{text-decoration:none; border-bottom:1px solid rgba(199,154,59,.5)}
   .foot-contact a:hover{border-bottom-color:var(--gold)}
   .fineprint{
-    margin-top:28px; padding-top:18px; border-top:1px solid rgba(255,255,255,.14);
+    margin-top:28px; padding-top:18px; border-top:1px solid rgba(44,44,53,0.14);
     font-size:.82rem; font-weight:300; color:#aeb9c4; max-width:900px;
   }
 
   /* ---------- lightbox ---------- */
   .lb{
     position:fixed; inset:0; z-index:50; display:none;
-    background:rgba(6,15,24,.96); color:#fff;
+    background:rgba(15,15,18,0.96); color:#fff;
     flex-direction:column;
   }
   .lb.open{display:flex}
@@ -245,7 +245,7 @@
   .lb-stage{flex:1; display:flex; align-items:center; justify-content:center; padding:0 12px; min-height:0}
   .lb-stage img{max-width:100%; max-height:100%; object-fit:contain; border-radius:2px}
   .lb-btn{
-    background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(44,44,53,0.25);
     min-width:48px; min-height:48px; border-radius:3px; cursor:pointer;
     font-size:1.3rem; display:inline-flex; align-items:center; justify-content:center;
   }
@@ -255,6 +255,16 @@
     html{scroll-behavior:auto}
     .g-item img{transition:none}
   }
+</style>
+
+<style id="awaf-restyle-2026-12-02">
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap');
+html{background:#0f0f12;}
+body{background:#0f0f12 !important;color:#faf7f1;}
+h1,h2,h3{font-family:'Space Grotesk','Jost',sans-serif !important;}
+input,textarea,select{background-color:#17171c !important;color:#faf7f1 !important;border:1px solid #3a3a44 !important;border-radius:10px;}
+input::placeholder,textarea::placeholder{color:#9b9ba4 !important;}
+.card,.panel,.box,.tile{border-radius:14px;}
 </style>
 </head>
 <body>
