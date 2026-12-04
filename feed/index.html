@@ -628,7 +628,7 @@
             }
             client = rows[0];
             return Promise.all([
-              sb("listings?select=*&client_code=eq." + encodeURIComponent(CLIENT_CODE) + "&active=eq.true&order=sort.asc,created_at.asc"),
+              sb("listings?select=*&client_code=eq." + encodeURIComponent(CLIENT_CODE) + "&active=eq.true&order=created_at.desc,sort.desc"),
               sb("reactions?select=*&client_code=eq." + encodeURIComponent(CLIENT_CODE) + "&order=created_at.asc"),
               sb("submissions?select=*&client_code=eq." + encodeURIComponent(CLIENT_CODE) + "&order=created_at.asc")
             ]);
@@ -703,9 +703,11 @@
         card.id = "card-" + p.id;
 
         var photos = Array.isArray(p.photos) ? p.photos : [];
-        var figures = photos.map(function (src) {
-          return '<figure><img loading="lazy" src="' + esc(src) + '" alt="' + esc(p.address) + '" /></figure>';
-        }).join("");
+        // Only the photo on screen lives in the DOM — hidden photos are
+        // never loaded. Swiping/arrows swap the single <img> src, and the
+        // next photo is preloaded just in time.
+        var firstSrc = photos.length ? photos[0] : "";
+        var figures = '<figure><img src="' + esc(firstSrc) + '" alt="' + esc(p.address) + '" /></figure>';
         var dots = photos.map(function (_, i) { return '<i class="' + (i === 0 ? "on" : "") + '"></i>'; }).join("");
         var fullAddr = (p.address || "") + (p.city_line ? ", " + p.city_line : "");
         var dirUrl = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(fullAddr);
@@ -754,18 +756,30 @@
         var track = card.querySelector(".track");
         var counter = card.querySelector(".counter");
         var dotEls = card.querySelectorAll(".dots i");
-        function currentIdx() {
-          return track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0;
+        var imgEl = track.querySelector("img");
+        var idx = 0;
+        function showPhoto(i) {
+          if (!photos.length) return;
+          idx = ((i % photos.length) + photos.length) % photos.length;
+          imgEl.src = photos[idx];
+          if (counter) counter.textContent = (idx + 1) + " / " + photos.length;
+          dotEls.forEach(function (d, j) { d.classList.toggle("on", j === idx); });
+          var nxt = new Image();
+          nxt.src = photos[(idx + 1) % photos.length];
         }
-        track.addEventListener("scroll", function () {
-          var i = currentIdx();
-          if (counter) counter.textContent = (i + 1) + " / " + photos.length;
-          dotEls.forEach(function (d, j) { d.classList.toggle("on", j === i); });
-        }, { passive: true });
         var prev = card.querySelector(".nav-arrow.prev");
         var next = card.querySelector(".nav-arrow.next");
-        if (prev) prev.addEventListener("click", function () { track.scrollBy({ left: -track.clientWidth, behavior: "smooth" }); });
-        if (next) next.addEventListener("click", function () { track.scrollBy({ left: track.clientWidth, behavior: "smooth" }); });
+        if (prev) prev.addEventListener("click", function () { showPhoto(idx - 1); });
+        if (next) next.addEventListener("click", function () { showPhoto(idx + 1); });
+        // Swipe left/right to change photo.
+        var touchX = null;
+        track.addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+        track.addEventListener("touchend", function (e) {
+          if (touchX === null) return;
+          var dx = e.changedTouches[0].clientX - touchX;
+          touchX = null;
+          if (Math.abs(dx) > 40) showPhoto(idx + (dx < 0 ? 1 : -1));
+        }, { passive: true });
         // Double-tap a photo to heart it.
         var lastTap = 0;
         track.addEventListener("click", function () {
