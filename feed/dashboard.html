@@ -197,7 +197,7 @@
         clientsEl.innerHTML = "";
         Promise.all([
           sb("clients?select=*&order=created_at.asc"),
-          sb("listings?select=*&order=sort.asc,created_at.asc"),
+          sb("listings?select=*&order=created_at.desc,sort.desc"),
           sb("reactions?select=*&order=created_at.asc"),
           sb("submissions?select=*&order=created_at.asc")
         ]).then(function (results) {
