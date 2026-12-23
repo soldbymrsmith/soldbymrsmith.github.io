@@ -251,8 +251,18 @@ input::placeholder,textarea::placeholder{color:#9b9ba4 !important;}
             <p class="kicker">Free download — no cost, no obligation</p>
             <h2 id="playbook">Start with the free Playbook</h2>
             <p class="section-lede" style="margin-bottom:22px;">The First-Time Buyer's Playbook walks you through the whole purchase in plain English — the real down-payment minimums, how assistance can cover them, credit, pre-approval, offers, and the escrow days nobody explains. 15 pages, free.</p>
-            <a class="btn btn-red" href="https://docs.google.com/forms/d/e/1FAIpQLScL9EZqzSq88JHPcdys9jEMiA5jTwauoda15zUBTZX04zcUbg/viewform" target="_blank" rel="noopener">Get the free Playbook</a>
-            <p class="micro" style="margin-top:12px;">Enter your email on the next screen and the download is yours instantly.</p>
+            <div id="pbInlineWrap">
+              <form class="pbForm" id="pbInlineForm" novalidate>
+                <div class="pbRow">
+                  <input type="text" name="pbName" autocomplete="given-name" placeholder="First name" aria-label="First name">
+                  <input type="email" name="pbEmail" autocomplete="email" placeholder="Email address" aria-label="Email address">
+                </div>
+                <input type="tel" name="pbPhone" autocomplete="tel" placeholder="Phone (optional)" aria-label="Phone (optional)">
+                <p class="pbErr"></p>
+                <button type="submit" class="btn btn-red pbSubmit">Send me the free Playbook</button>
+              </form>
+              <p class="micro" style="margin-top:12px;">Tell us where to send it and the Playbook opens right here — the download is instant. Your details go to Daniel's team only.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -488,6 +498,6 @@ a.sbsChip:hover{background:#17171c}
 (function(){var b=document.getElementById('sbsNavBtn'),p=document.getElementById('sbsNavPanel');if(b&&p){function close(){p.classList.remove('open');b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();var open=p.classList.toggle('open');b.setAttribute('aria-expanded',open?'true':'false');});document.addEventListener('click',function(e){if(!p.contains(e.target))close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});}
 document.querySelectorAll('form.sbsSearchForm').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var q=f.querySelector('.sbsSearchInput').value.trim();var base='https://danielsmith.firstteam.com/home-search/listings';window.location.href=q?base+'?omnibox='+encodeURIComponent(q):base;});});})();
 </script>
-<!-- sbs-nav:end --><script src="/chat-widget.js" defer></script>
+<!-- sbs-nav:end --><script src="/chat-widget.js" defer></script><script src="/firsthome/playbook-capture.js" defer></script>
 </body>
 </html>
