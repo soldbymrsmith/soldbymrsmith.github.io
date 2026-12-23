@@ -53,6 +53,9 @@
   function sessionGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function sessionSet(k) { try { sessionStorage.setItem(k, '1'); } catch (e) { /* private mode */ } }
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function trackFbq(eventName) {
+    try { if (typeof fbq === 'function') fbq('track', eventName); } catch (e) { /* pixel optional */ }
+  }
 
   function postLead(fields, subject) {
     var payload = {
@@ -103,6 +106,7 @@
       if (btn) { btn.setAttribute('data-label', btn.textContent); btn.disabled = true; btn.textContent = 'Sending…'; }
       postLead({ name: name, email: email, phone: phone }, subject).then(function (ok) {
         if (ok) {
+          trackFbq('Lead');
           sessionSet(DONE_KEY);
           onSuccess(name);
         } else {
