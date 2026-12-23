@@ -14,6 +14,12 @@
   var DOWN_PAYMENT_ANSWER = 'Quick note on down payments, since it comes up a lot: the minimums are 3% down on a conventional loan and 3.5% on an FHA loan, and down payment assistance can cover 100% of that minimum. Closing costs are separate from the down payment.';
   var COMMISSION_DEFERRAL = 'That\u2019s one Daniel covers personally on the call \u2014 he walks through every cost and option himself so there are no surprises.';
 
+  /* ---------- Meta pixel events (guarded: no-op when the pixel is absent) ---------- */
+  var leadTracked = false;
+  function trackFbq(eventName) {
+    try { if (typeof fbq === 'function') fbq('track', eventName); } catch (e) { /* pixel optional */ }
+  }
+
   /* ---------- CSS ---------- */
   var css = [
     '#sbsChatBubble{position:fixed;right:18px;bottom:18px;z-index:99990;width:62px;height:62px;border-radius:50%;border:2.5px solid #c79a3b;background:#0b1d30;padding:0;cursor:pointer;box-shadow:0 8px 26px rgba(5,15,28,.45);overflow:hidden;display:flex;align-items:center;justify-content:center}',
@@ -164,6 +170,8 @@
       link.target = '_blank';
       link.rel = 'noopener';
       link.textContent = a.label;
+      if (a.href === BOOKING_URL) link.addEventListener('click', function () { trackFbq('Schedule'); });
+      if (a.href === DANNY_URL) link.addEventListener('click', function () { trackFbq('SubmitApplication'); });
       wrap.appendChild(link);
     });
     msgsEl.appendChild(wrap);
@@ -231,6 +239,7 @@
       var path = window.location.pathname || '/';
       postToWeb3Forms(buildPayload('Website chat lead \u2014 ' + (lead.name || 'Unknown') + ' (' + path + ')'));
       submitted = true;
+      if (!leadTracked) { leadTracked = true; trackFbq('Lead'); }
     } catch (e) { /* fail silently in the UI */ }
   }
 
